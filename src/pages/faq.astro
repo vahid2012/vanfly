@@ -1,0 +1,85 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Faq from '../components/Faq.astro';
+import CtaSection from '../components/CtaSection.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import { FAQ } from '../data/faq';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQ.map((f) => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: { '@type': 'Answer', text: f.answer },
+  })),
+};
+---
+
+<Layout
+  title="سوالات متداول VanFly — پاسخ به پرسش‌های رایج مسافران"
+  description="پاسخ به سوالات رایج درباره VanFly، استعلام پرواز، هتل و تور وان ترکیه از طریق واتساپ."
+  image="/og-default.svg"
+  jsonLd={jsonLd}
+>
+  <PageHero
+    title="سوالات متداول"
+    subtitle="پاسخ به پرسش‌های رایج درباره VanFly و سفر به وان"
+    image="/images/general/van-city.svg"
+    imageAlt="وان ترکیه"
+  />
+  <Breadcrumbs items={[{ label: 'صفحه اصلی', href: '/' }, { label: 'سوالات متداول' }]} />
+
+  <section class="container-page mt-10">
+    <div class="mx-auto max-w-3xl space-y-8">
+      <div class="card p-6 sm:p-8">
+        <h2 class="text-lg font-bold text-navy-800">پاسخ به پرسش‌های شما</h2>
+        <p class="mt-3 text-sm leading-7 text-navy-600">
+          در این بخش پاسخ به سوالات رایج مسافران درباره VanFly، فرایند استعلام و رزرو
+          سفر به وان ترکیه را گرد آورده‌ایم. اگر پرسش شما در اینجا پاسخ داده نشده است، از
+          طریق واتساپ با ما در ارتباط باشید.
+        </p>
+      </div>
+
+      <div>
+        <Faq items={FAQ} />
+      </div>
+
+      <div class="card p-6 sm:p-8">
+        <h2 class="text-lg font-bold text-navy-800">پرسش خود را نیافتید؟</h2>
+        <p class="mt-3 text-sm leading-7 text-navy-600">
+          اگر پرسش شما در سوالات بالا پاسخ داده نشده است، از طریق واتساپ با ما در ارتباط
+          باشید. همکاران ما پاسخگوی شما هستند و در سریع‌ترین زمان پاسخ می‌دهند.
+        </p>
+        <div class="mt-5">
+          <WhatsAppButton
+            message="سلام، سوال دارم و نیاز به راهنمایی دارم."
+            label="پرسش در واتساپ"
+            size="lg"
+          />
+        </div>
+      </div>
+
+      <div class="card p-5">
+        <h3 class="font-bold text-navy-800">صفحات مفید</h3>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li><a href="/flight-booking-guide/" class="text-navy-600 hover:text-sky-700">راهنمای رزرو پرواز</a></li>
+          <li><a href="/van-flights/" class="text-navy-600 hover:text-sky-700">پروازهای وان</a></li>
+          <li><a href="/hotels/" class="text-navy-600 hover:text-sky-700">هتل‌های وان</a></li>
+          <li><a href="/tours/professional-educational-tours/" class="text-navy-600 hover:text-sky-700">تورهای تخصصی و آموزشی</a></li>
+          <li><a href="/about-us/" class="text-navy-600 hover:text-sky-700">درباره ما</a></li>
+          <li><a href="/contact-us/" class="text-navy-600 hover:text-sky-700">تماس با ما</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <CtaSection
+    title="پرسش خود را در واتساپ بپرسید"
+    text="همکاران ما پاسخگوی شما هستند."
+    message="سلام، سوال دارم و نیاز به راهنمایی دارم."
+    label="پرسش در واتساپ"
+  />
+</Layout>

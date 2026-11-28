@@ -1,0 +1,261 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CtaSection from '../../components/CtaSection.astro';
+import WhatsAppButton from '../../components/WhatsAppButton.astro';
+import TaxiInquiryForm from '../../components/TaxiInquiryForm.astro';
+import Faq from '../../components/Faq.astro';
+
+const faqItems = [
+  {
+    question: 'آیا تاکسی ارومیه به فرودگاه وان در حال حاضر فعال است؟',
+    answer:
+      'VanFly یک پلتفرم استعلام و هماهنگی است و به‌صورت خودکار ناوگان تاکسی اداره نمی‌کند. برای اطلاع از وضعیت فعلی خدمات حمل‌ونقل از ارومیه به فرودگاه وان، باید از طریق واتساپ استعلام بگیرید. همکاران ما وضعیت موجود بودن خدمت، شرایط مرزی و گزینه‌های جایگزین را بررسی و به شما اطلاع می‌دهند.',
+  },
+  {
+    question: 'آیا یک خودروی ایرانی می‌تواند به‌صورت تجاری در داخل ترکیه مسافر جابه‌جا کند؟',
+    answer:
+      'قوانین مربوط به حمل‌ونقل تجاری بین‌المللی و فعالیت خودروهای خارجی در داخل ترکیه پیچیده است و نیازمند مجوزهای خاص، پروانه حمل‌ونقل تجاری، بیمه مسافر و رعایت تشریفات گمرکی است. VanFly ادعا نمی‌کند که این مجوزها به‌صورت خودکار در دسترس هستند. قبل از رزرو، تمامی الزامات قانونی باید تأیید شوند. در برخی موارد ممکن است سفر شامل انتقال تا مرز و سپس استفاده از خودروی ترکیه‌ای باشد.',
+  },
+  {
+    question: 'هزینه تاکسی ارومیه تا فرودگاه وان چقدر است؟',
+    answer:
+      'VanFly هیچ قیمت ثابتی اعلام نمی‌کند. هزینه نهایی به عواملی مانند نوع خودرو، تعداد مسافران، فصل، وضعیت مرز و نرخ روز بستگی دارد. برای اطلاع از هزینه روز، از طریق واتساپ استعلام بگیرید.',
+  },
+  {
+    question: 'سفر از ارومیه به فرودگاه وان چقدر طول می‌کشد؟',
+    answer:
+      'زمان سفر به مسیر انتخابی، وضعیت مرز، زمان انتظار در گمرک و شرایط جاده بستگی دارد. VanFly زمان ثابتی اعلام نمی‌کند. برای برنامه‌ریزی دقیق، ساعت پرواز خود را در استعلام ذکر کنید تا همکاران ما زمان پیشنهادی برداشت را به شما بگویند.',
+  },
+  {
+    question: 'تفاوت بین انتقال دربستی و سرویس اشتراکی چیست؟',
+    answer:
+      'انتقال دربستی به معنای اختصاص یک خودرو به شما یا گروه شماست که زمان و مسیر منعطف‌تر است. سرویس اشتراکی با مسافران دیگر انجام می‌شود و معمولاً هزینه کمتری دارد اما انعطاف‌پذیری زمانی کمتری دارد. هر دو گزینه نیازمند استعلام روز هستند.',
+  },
+  {
+    question: 'برای خانواده و گروه‌های بزرگ چه امکاناتی وجود دارد؟',
+    answer:
+      'برای خانواده‌ها و گروه‌های بزرگ، خودروهای با ظرفیت بالاتر ممکن است در دسترس باشد. تعداد مسافران و چمدان‌ها را در فرم استعلام ذکر کنید تا گزینه مناسب پیشنهاد شود.',
+  },
+];
+
+const message = 'سلام، برای رزرو تاکسی ارومیه به فرودگاه وان درخواست استعلام دارم.';
+---
+
+<Layout
+  title="رزرو تاکسی ارومیه به فرودگاه وان"
+  description="استعلام و رزرو تاکسی ارومیه به فرودگاه وان (VAN) — خودرو دربستی، ترانسفر و سرویس ارومیه به وان. هماهنگی از طریق واتساپ."
+  image="/og-default.svg"
+>
+  <PageHero
+    title="رزرو تاکسی ارومیه به فرودگاه وان"
+    subtitle="استعلام ترانسفر ارومیه به فرودگاه فریت ملن وان (VAN)"
+    image="/images/services/urmia-taxi.svg"
+    imageAlt="تاکسی ارومیه به فرودگاه وان"
+  />
+  <Breadcrumbs items={[
+    { label: 'صفحه اصلی', href: '/' },
+    { label: 'خدمات گردشگری وان', href: '/services/' },
+    { label: 'تاکسی ارومیه به فرودگاه وان' },
+  ]} />
+
+  <section class="container-page mt-10">
+    <div class="grid gap-8 lg:grid-cols-3">
+      <div class="lg:col-span-2 space-y-6">
+
+        <div class="card p-6 sm:p-8">
+          <h2 class="text-lg font-bold text-navy-800">معرفی خدمت ترانسفر ارومیه به فرودگاه وان</h2>
+          <p class="mt-3 text-sm leading-7 text-navy-600">
+            سفر از ارومیه به فرودگاه فریت ملن وان (کد <span class="num-en font-semibold">VAN</span>) برای
+            مسافرانی که از طریق فرودگاه وان به مقاصد ترکیه مانند <a href="/flights/van-to-istanbul/" class="text-sky-700 hover:text-sky-800">استانبول</a>،
+            <a href="/flights/van-to-ankara/" class="text-sky-700 hover:text-sky-800">آنکارا</a> یا
+            <a href="/flights/van-to-antalya/" class="text-sky-700 hover:text-sky-800">آنتالیا</a> سفر می‌کنند،
+            یک نیاز عملی است. VanFly به‌عنوان پلتفرم استعلام و هماهنگی، درخواست شما را برای
+            حمل‌ونقل از ارومیه به فرودگاه وان بررسی و هماهنگ می‌کند.
+          </p>
+          <p class="mt-3 text-sm leading-7 text-navy-600">
+            این خدمت شامل هماهنگی خودرو، زمان برداشت از ارومیه، عبور از مرز و رسیدن به
+            فرودگاه وان است. تمامی جزئیات پس از استعلام از طریق واتساپ و بر اساس شرایط روز
+            هماهنگ می‌شود.
+          </p>
+
+          <div class="mt-6 rounded-xl bg-gold-50 border border-gold-200 p-4 text-sm leading-7 text-navy-700">
+            <p class="font-bold text-navy-800">توجه مهم</p>
+            <p class="mt-1">
+              VanFly مالک ناوگان خودرو نیست و به‌عنوان شرکت تاکسی دارای مجوز فعالیت نمی‌کند.
+              این پلتفرم صرفاً استعلام و هماهنگی را انجام می‌دهد. مجوزهای مربوط به حمل‌ونقل
+              تجاری بین‌المللی، پروانه فعالیت خودرو در داخل ترکیه، بیمه مسافر و تشریفات گمرکی
+              باید پیش از رزرو تأیید شوند. در برخی موارد ممکن است سفر شامل انتقال تا مرز و سپس
+              استفاده از خودروی ترکیه‌ای باشد.
+            </p>
+          </div>
+        </div>
+
+        <div class="card p-6 sm:p-8">
+          <h2 class="text-lg font-bold text-navy-800">چه کسانی به این خدمت نیاز دارند؟</h2>
+          <ul class="mt-4 space-y-2.5 text-sm leading-7 text-navy-600">
+            <li class="flex items-start gap-2"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500"></span><span>مسافرانی که پرواز از فرودگاه وان دارند و به‌دنبال راهی برای رسیدن به فرودگاه از ارومیه هستند.</span></li>
+            <li class="flex items-start gap-2"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500"></span><span>خانواده‌ها و گروه‌هایی که ترجیح می‌دهند یک‌جا و بدون استرس به فرودگاه برسند.</span></li>
+            <li class="flex items-start gap-2"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500"></span><span>مسافران تجاری که زمان‌بندی دقیق دارند و باید سر وقت به فرودگاه برسند.</span></li>
+            <li class="flex items-start gap-2"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500"></span><span>افرادی که چمدان زیاد دارند و ترجیح می‌دهند به‌جای استفاده از اتوبوس، خودرو اختصاصی سوار شوند.</span></li>
+          </ul>
+        </div>
+
+        <div class="card p-6 sm:p-8">
+          <h2 class="text-lg font-bold text-navy-800">انتقال دربستی، اشتراکی یا تاکسی معمولی؟</h2>
+          <p class="mt-3 text-sm leading-7 text-navy-600">
+            برای سفر از ارومیه به فرودگاه وان، چند گزینه ممکن است در دسترس باشد. آگاهی از
+            تفاوت این گزینه‌ها به شما کمک می‌کند انتخاب بهتری داشته باشید:
+          </p>
+          <h3 class="mt-5 font-bold text-navy-800">انتقال دربستی (Private Transfer)</h3>
+          <p class="mt-2 text-sm leading-7 text-navy-600">
+            خودروی اختصاصی برای شما یا گروه شما. زمان برداشت و مسیر منعطف است و مسافران
+            دیگر در خودرو حضور ندارند. این گزینه برای خانواده‌ها، گروه‌ها و مسافران با چمدان
+            زیاد مناسب‌تر است.
+          </p>
+          <h3 class="mt-5 font-bold text-navy-800">سرویس اشتراکی (Shared Transfer)</h3>
+          <p class="mt-2 text-sm leading-7 text-navy-600">
+            سفر با مسافران دیگر که هزینه معمولاً کمتر است اما انعطاف‌پذیری زمانی محدودتری
+            دارد. زمان برداشت بر اساس برنامه سایر مسافران تعیین می‌شود.
+          </p>
+          <h3 class="mt-5 font-bold text-navy-800">تاکسی معمولی</h3>
+          <p class="mt-2 text-sm leading-7 text-navy-600">
+            استفاده از تاکسی معمولی برای مسیر مرزی ارومیه به وان پیچیدگی‌های قانونی دارد.
+            یک تاکسی ایرانی نمی‌تواند بدون مجوزهای لازم به‌صورت تجاری در داخل ترکیه فعالیت
+            کند. VanFly توصیه می‌کند پیش از انتخاب هر گزینه، شرایط قانونی از طریق استعلام
+            بررسی شود.
+          </p>
+        </div>
+
+        <div class="card p-6 sm:p-8">
+          <h2 class="text-lg font-bold text-navy-800">برنامه‌ریزی سفر و هماهنگی ساعت حرکت</h2>
+          <p class="mt-3 text-sm leading-7 text-navy-600">
+            زمان حرکت از ارومیه باید بر اساس ساعت پرواز شما از فرودگاه وان تعیین شود. توجه
+            داشته باشید که مسیر شامل عبور از مرز است و زمان انتظار در گمرک متغیر است. به‌عنوان
+            یک توصیه عمومی، زمان رسیدن به فرودگاه باید حداقل دو تا سه ساعت قبل از پرواز باشد.
+          </p>
+          <p class="mt-3 text-sm leading-7 text-navy-600">
+            برای استعلام دقیق‌تر، ساعت پرواز خود را در فرم استعلام ذکر کنید. همکاران ما زمان
+            پیشنهادی برداشت از ارومیه را به شما می‌گویند. برای مشاهده راهنمای جامع سفر
+            زمینی، صفحه <a href="/guide/urmia-to-van-by-road/" class="text-sky-700 hover:text-sky-800">راهنمای سفر زمینی از ارومیه به وان</a> را ببینید.
+          </p>
+        </div>
+
+        <div class="card p-6 sm:p-8">
+          <h2 class="text-lg font-bold text-navy-800">برداشت مسافر از ارومیه</h2>
+          <p class="mt-3 text-sm leading-7 text-navy-600">
+            محل برداشت از ارومیه قابل هماهنگی است. می‌توانید از منزل، هتل یا یک نقطه مشخص در
+            شهر برداشت شوید. آدرس دقیق برداشت را در فرم استعلام ذکر کنید. برای مسافرانی که
+            از هتل‌های ارومیه اقامت دارند، هماهنگی برداشت از لابی هتل امکان‌پذیر است.
+          </p>
+          <p class="mt-3 text-sm leading-7 text-navy-600">
+            اگر به دنبال اقامت در ارومیه پیش از سفر هستید، می‌توانید از سایت‌های مرتبط مانند
+            <a href="https://hotelurmia.ir" target="_blank" rel="noopener noreferrer" class="text-sky-700 hover:text-sky-800">hotelurmia.ir</a> یا
+            <a href="https://urmiahotelbooking.ir" target="_blank" rel="noopener noreferrer" class="text-sky-700 hover:text-sky-800">urmiahotelbooking.ir</a> استفاده کنید.
+          </p>
+        </div>
+
+        <div class="card p-6 sm:p-8">
+          <h2 class="text-lg font-bold text-navy-800">ظرفیت چمدان و تعداد مسافر</h2>
+          <p class="mt-3 text-sm leading-7 text-navy-600">
+            تعداد مسافران و حجم چمدان‌ها در انتخاب نوع خودرو تأثیر مستقیم دارد. برای گروه‌های
+            بزرگ یا مسافران با چمدان زیاد، خودرو با ظرفیت بالاتر لازم است. در فرم استعلام،
+            تعداد دقیق مسافران و چمدان‌ها را وارد کنید تا گزینه مناسب پیشنهاد شود.
+          </p>
+        </div>
+
+        <div class="card p-6 sm:p-8">
+          <h2 class="text-lg font-bold text-navy-800">عبور از مرز و تشریفات مهاجرت</h2>
+          <p class="mt-3 text-sm leading-7 text-navy-600">
+            سفر از ارومیه به فرودگاه وان شامل عبور از مرز ایران و ترکیه است. مسافران باید
+            دارای پاسپورت معتبر با اعتبار کافی باشند. تشریفات مهاجرت در گمرک مرزی انجام
+            می‌شود و زمان انتظار بسته به تراکم مسافر متغیر است.
+          </p>
+          <p class="mt-3 text-sm leading-7 text-navy-600">
+            VanFly ساعت کاری مرز یا زمان انتظار مشخصی را تضمین نمی‌کند. برای اطلاع از وضعیت
+            روز مرز، از طریق واتساپ استعلام بگیرید. همچنین <a href="/guide/urmia-to-van-by-road/" class="text-sky-700 hover:text-sky-800">راهنمای سفر زمینی ارومیه به وان</a> نکات مفیدی در این زمینه دارد.
+          </p>
+        </div>
+
+        <div class="card p-6 sm:p-8">
+          <h2 class="text-lg font-bold text-navy-800">هماهنگی با فرودگاه وان (VAN)</h2>
+          <p class="mt-3 text-sm leading-7 text-navy-600">
+            فرودگاه فریت ملن وان (کد <span class="num-en font-semibold">VAN</span>) در نزدیکی شهر
+            وان قرار دارد. رسیدن به فرودگاه و زمان مورد نیاز برای تشریفات فرودگاه باید در
+            برنامه‌ریزی ساعت حرکت از ارومیه لحاظ شود. برای اطلاعات بیشتر به
+            <a href="/guide/van-airport-guide/" class="text-sky-700 hover:text-sky-800">راهنمای فرودگاه وان</a> مراجعه کنید.
+          </p>
+        </div>
+
+        <div class="card p-6 sm:p-8">
+          <h2 class="text-lg font-bold text-navy-800">زمان پرواز و حاشیه ایمنی پیشنهادی</h2>
+          <p class="mt-3 text-sm leading-7 text-navy-600">
+            به‌عنوان یک توصیه عمومی، رسیدن به فرودگاه حداقل دو تا سه ساعت قبل از پرواز پیشنهاد
+            می‌شود. با توجه به اینکه سفر شامل عبور از مرز است، حاشیه ایمنی کافی ضروری است.
+            ساعت دقیق پرواز خود را در استعلام ذکر کنید تا زمان برداشت از ارومیه بر اساس آن
+            هماهنگ شود.
+          </p>
+        </div>
+
+        <div class="card p-6 sm:p-8">
+          <h2 class="text-lg font-bold text-navy-800">ترانسفر برگشت (از فرودگاه وان به ارومیه)</h2>
+          <p class="mt-3 text-sm leading-7 text-navy-600">
+            اگر سفر شما شامل برگشت به ارومیه است، می‌توانید ترانسفر برگشت را نیز در استعلام
+            ذکر کنید. در فرم استعلام، نوع سفر را «رفت‌وبرگشت» انتخاب کنید. هماهنگی برگشت
+            نیز نیازمند استعلام روز است.
+          </p>
+        </div>
+
+        <div class="card p-6 sm:p-8">
+          <h2 class="text-lg font-bold text-navy-800">حمل‌ونقل خانواده و گروه</h2>
+          <p class="mt-3 text-sm leading-7 text-navy-600">
+            برای خانواده‌ها با کودک یا گروه‌های بزرگ، خودرو با ظرفیت مناسب ضروری است. حضور
+            کودک، تعداد چمدان و نیاز به صندلی کودک را در استعلام ذکر کنید. همکاران ما گزینه
+            مناسب را بررسی و پیشنهاد می‌دهند.
+          </p>
+        </div>
+
+        <!-- FAQ -->
+        <div>
+          <h2 class="text-lg font-bold text-navy-800 mb-4">سوالات متداول</h2>
+          <Faq items={faqItems} />
+        </div>
+
+        <!-- Inquiry form -->
+        <div id="inquiry" class="scroll-mt-24">
+          <TaxiInquiryForm />
+        </div>
+      </div>
+
+      <aside class="space-y-4">
+        <div class="card p-5">
+          <h3 class="font-bold text-navy-800">فرودگاه مقصد</h3>
+          <p class="mt-2 text-sm text-navy-600">فرودگاه فریت ملن وان</p>
+          <p class="num-en text-lg font-bold text-navy-700">VAN</p>
+        </div>
+        <div class="card p-5">
+          <h3 class="font-bold text-navy-800">صفحات مرتبط</h3>
+          <ul class="mt-3 space-y-2 text-sm">
+            <li><a href="/guide/urmia-to-van-by-road/" class="text-navy-600 hover:text-sky-700">راهنمای سفر زمینی ارومیه به وان</a></li>
+            <li><a href="/guide/van-airport-guide/" class="text-navy-600 hover:text-sky-700">راهنمای فرودگاه وان</a></li>
+            <li><a href="/van-flights/" class="text-navy-600 hover:text-sky-700">پروازهای وان</a></li>
+            <li><a href="/services/" class="text-navy-600 hover:text-sky-700">همه خدمات گردشگری</a></li>
+          </ul>
+        </div>
+        <div class="card p-5">
+          <div class="mt-2">
+            <WhatsAppButton message={message} label="استعلام ترانسفر" size="md" class="w-full" />
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <CtaSection
+    title="برای استعلام تاکسی ارومیه به فرودگاه وان از طریق واتساپ اقدام کنید"
+    text="همکاران ما وضعیت روز خدمت، شرایط مرزی و هزینه را برایتان بررسی می‌کنند."
+    message={message}
+    label="استعلام ترانسفر"
+  />
+</Layout>

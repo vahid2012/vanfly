@@ -1,0 +1,383 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { FLIGHT_ROUTES } from '../data/flights';
+import { HOTELS } from '../data/hotels';
+import { SEASONAL_TOURS, EDUCATIONAL_TOURS } from '../data/tours';
+import { SERVICES } from '../data/services';
+import { GUIDES } from '../data/guides';
+import { FAQ } from '../data/faq';
+import { CONTACT, SITE, waLink } from '../data/site';
+import FlightCard from '../components/FlightCard.astro';
+import HotelCard from '../components/HotelCard.astro';
+import TourCard from '../components/TourCard.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import GuideCard from '../components/GuideCard.astro';
+import Faq from '../components/Faq.astro';
+import CtaSection from '../components/CtaSection.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+
+const popularRoutes = FLIGHT_ROUTES.slice(0, 4);
+const featuredHotels = HOTELS.slice(0, 4);
+const seasonalTours = SEASONAL_TOURS;
+const eduTours = EDUCATIONAL_TOURS.slice(0, 4);
+const popularServices = SERVICES.slice(0, 3);
+const homeFaq = FAQ.slice(0, 6);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE.name,
+    url: SITE.url,
+    description: SITE.description,
+    inLanguage: 'fa-IR',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: SITE.legalName,
+    alternateName: SITE.name,
+    url: SITE.url,
+    description: SITE.description,
+    inLanguage: 'fa-IR',
+    founder: 'Akay Travel',
+    foundingLocation: {
+      '@type': 'Place',
+      name: 'ارومیه، ایران',
+    },
+    areaServed: {
+      '@type': 'City',
+      name: 'Van, Turkey',
+    },
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'customer service',
+      telephone: CONTACT.phoneInternational,
+      availableLanguage: ['Persian', 'Turkish'],
+    },
+    sameAs: [CONTACT.instagramUrl],
+  },
+];
+---
+
+<Layout
+  title="VanFly — پرواز، هتل و تور وان ترکیه"
+  description="VanFly مرکز اطلاعات و استعلام رزرو پرواز، هتل و تور وان ترکیه است. رزرو و استعلام از طریق واتساپ."
+  image="/og-default.svg"
+  jsonLd={jsonLd}
+>
+  <!-- 2. Hero -->
+  <section class="relative overflow-hidden bg-navy-900">
+    <img
+      src="/images/hero/turkish-airlines-aircraft.svg"
+      alt="هواپیمای مسافربری در فرودگاه وان — تصویر تزئینی"
+      width="1600"
+      height="900"
+      fetchpriority="high"
+      class="absolute inset-0 h-full w-full object-cover"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-900/70 to-navy-900/40"></div>
+    <div class="container-page relative py-20 sm:py-28 lg:py-32">
+      <div class="max-w-3xl animate-fade-up">
+        <span class="inline-flex items-center gap-2 rounded-full bg-sky-500/15 px-3 py-1 text-xs font-semibold text-sky-200 ring-1 ring-sky-400/30">
+          <span class="inline-block h-1.5 w-1.5 rounded-full bg-sky-300"></span>
+          مرکز اطلاعات و استعلام رزرو وان
+        </span>
+        <h1 class="mt-5 text-3xl font-extrabold leading-tight text-white text-balance sm:text-5xl lg:text-6xl">
+          سفر به <span class="text-sky-300">وان</span> ترکیه را ساده کنید
+        </h1>
+        <p class="mt-5 max-w-2xl text-base leading-8 text-navy-100 sm:text-lg text-balance">
+          VanFly اطلاعات پرواز، هتل و تور وان را در یکجا گرد آورده است. برای رزرو و استعلام،
+          از طریق واتساپ با همکاران ما در آکای تراول در ارتباط باشید.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <WhatsAppButton message="سلام، برای استعلام رزرو سفر به وان تماس گرفتم." label="استعلام و رزرو واتساپ" size="lg" />
+          <a href="/van-flights/" class="inline-flex items-center justify-center gap-2 rounded-lg border border-white/25 px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-white/10">
+            پروازهای وان
+          </a>
+        </div>
+        <p class="mt-4 text-xs text-navy-200">استعلام اولیه رایگان است — پرداخت آنلاین در فاز فعلی فعال نیست.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Flight inquiry quick section -->
+  <section class="container-page -mt-10 relative z-10">
+    <div class="card grid gap-4 p-6 sm:grid-cols-3 sm:p-8">
+      <a href="/van-flights/" class="group flex items-center gap-4 rounded-xl p-3 transition-colors hover:bg-navy-50">
+        <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-sky-100 text-sky-700">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 16l20-8-8 20-2-7-10-5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <p class="font-bold text-navy-800">استعلام پرواز</p>
+          <p class="text-sm text-navy-500">مسیرها و پروازهای وان</p>
+        </div>
+      </a>
+      <a href="/hotels/" class="group flex items-center gap-4 rounded-xl p-3 transition-colors hover:bg-navy-50">
+        <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gold-100 text-gold-700">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 21V8l9-5 9 5v13M9 21v-6h6v6" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <p class="font-bold text-navy-800">استعلام هتل</p>
+          <p class="text-sm text-navy-500">۱۰ هتل برتر وان</p>
+        </div>
+      </a>
+      <a href="/services/" class="group flex items-center gap-4 rounded-xl p-3 transition-colors hover:bg-navy-50">
+        <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-navy-100 text-navy-700">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z" stroke="currentColor" stroke-width="1.6"/></svg>
+        </div>
+        <div>
+          <p class="font-bold text-navy-800">تور و گردشگری</p>
+          <p class="text-sm text-navy-500">تورهای روزانه و تخصصی</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- 5. Popular flight routes -->
+  <section class="container-page mt-16">
+    <div class="flex items-end justify-between gap-4">
+      <div>
+        <h2 class="section-title">پروازهای پرطرفدار وان</h2>
+        <p class="section-subtitle">اطلاعات و استعلام مسیرهای پرتقاضای پروازی وان</p>
+      </div>
+      <a href="/van-flights/" class="hidden shrink-0 text-sm font-semibold text-sky-700 hover:text-sky-800 sm:block">همه پروازها ←</a>
+    </div>
+    <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {popularRoutes.map((route) => <FlightCard route={route} />)}
+    </div>
+  </section>
+
+  <!-- 6. Featured hotels -->
+  <section class="container-page mt-16">
+    <div class="flex items-end justify-between gap-4">
+      <div>
+        <h2 class="section-title">هتل‌های منتخب وان</h2>
+        <p class="section-subtitle">اقامت در وان با هتل‌های معتبر و باکیفیت</p>
+      </div>
+      <a href="/hotels/" class="hidden shrink-0 text-sm font-semibold text-sky-700 hover:text-sky-800 sm:block">همه هتل‌ها ←</a>
+    </div>
+    <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {featuredHotels.map((hotel) => <HotelCard hotel={hotel} />)}
+    </div>
+  </section>
+
+  <!-- 7. Popular Van tours -->
+  <section class="container-page mt-16">
+    <div class="flex items-end justify-between gap-4">
+      <div>
+        <h2 class="section-title">تورهای پرطرفدار وان</h2>
+        <p class="section-subtitle">تورهای روزانه و خدماتی وان</p>
+      </div>
+      <a href="/services/" class="hidden shrink-0 text-sm font-semibold text-sky-700 hover:text-sky-800 sm:block">همه خدمات ←</a>
+    </div>
+    <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {popularServices.map((service) => <ServiceCard service={service} />)}
+    </div>
+  </section>
+
+  <!-- 8. Special seasonal tours -->
+  <section class="container-page mt-16">
+    <div class="flex items-end justify-between gap-4">
+      <div>
+        <h2 class="section-title">تورهای فصلی ویژه</h2>
+        <p class="section-subtitle">سفر به وان در تعطیلات و فصل‌های خاص</p>
+      </div>
+    </div>
+    <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {seasonalTours.map((tour) => <TourCard tour={tour} />)}
+    </div>
+  </section>
+
+  <!-- 9. Professional and educational tours -->
+  <section class="container-page mt-16">
+    <div class="flex items-end justify-between gap-4">
+      <div>
+        <h2 class="section-title">تورهای تخصصی و آموزشی</h2>
+        <p class="section-subtitle">دوره‌ها و کارگاه‌های حرفه‌ای در وان</p>
+      </div>
+      <a href="/tours/professional-educational-tours/" class="hidden shrink-0 text-sm font-semibold text-sky-700 hover:text-sky-800 sm:block">همه تورهای آموزشی ←</a>
+    </div>
+    <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {eduTours.map((tour) => <TourCard tour={tour} />)}
+    </div>
+  </section>
+
+  <!-- 10. Travel guides -->
+  <section class="container-page mt-16">
+    <div class="flex items-end justify-between gap-4">
+      <div>
+        <h2 class="section-title">راهنمای سفر به وان</h2>
+        <p class="section-subtitle">نکات عملی برای سفر بهتر به وان</p>
+      </div>
+    </div>
+    <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {GUIDES.map((guide) => <GuideCard guide={guide} />)}
+    </div>
+  </section>
+
+  <!-- 11. Special services -->
+  <section class="container-page mt-16">
+    <div class="flex items-end justify-between gap-4">
+      <div>
+        <h2 class="section-title">خدمات ویژه وان</h2>
+        <p class="section-subtitle">از تورلیدر تا عروسی و قایق اختصاصی</p>
+      </div>
+      <a href="/services/" class="hidden shrink-0 text-sm font-semibold text-sky-700 hover:text-sky-800 sm:block">همه خدمات ←</a>
+    </div>
+    <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {SERVICES.slice(2, 5).map((service) => <ServiceCard service={service} />)}
+    </div>
+  </section>
+
+  <!-- 12. Why choose Vanfly -->
+  <section class="container-page mt-16">
+    <div class="rounded-3xl border border-navy-100 bg-white p-6 sm:p-10">
+      <h2 class="section-title text-center">چرا VanFly؟</h2>
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {[
+          { title: 'استعلام سریع', text: 'پاسخ واتساپ در سریع‌ترین زمان، در ساعات کاری.', icon: 'M13 3L4 14h7l-1 7 9-11h-7l1-7z' },
+          { title: 'اطلاعات معتبر', text: 'اطلاعات پرواز، هتل و تور وان در یکجا.', icon: 'M12 3v18M3 12h18' },
+          { title: 'بدون پرداخت آنلاین', text: 'بدون درگاه پرداخت؛ هماهنگی ساده از طریق واتساپ.', icon: 'M3 6h18v12H3z M3 10h18' },
+          { title: 'پشتیبانی آکای تراول', text: 'مدیریت توسط تیم حرفه‌ای آکای تراول ارومیه.', icon: 'M12 2l3 6 6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1z' },
+        ].map((item) => (
+          <div class="text-center">
+            <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-sky-100 text-sky-700">
+              <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d={item.icon} stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            </div>
+            <h3 class="mt-4 font-bold text-navy-800">{item.title}</h3>
+            <p class="mt-1.5 text-sm leading-6 text-navy-500">{item.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 13. How WhatsApp booking works -->
+  <section class="container-page mt-16">
+    <div class="grid gap-8 lg:grid-cols-2">
+      <div>
+        <h2 class="section-title">روند استعلام و رزرو از طریق واتساپ</h2>
+        <p class="section-subtitle">رزرو در VanFly به‌صورت خودکار نیست. مراحل ساده زیر را دنبال کنید.</p>
+        <ol class="mt-6 space-y-4">
+          {[
+            'روی دکمه استعلام واتساپ در صفحه مورد نظر بزنید.',
+            'پیام آماده‌شده با مشخصات شما به واتساپ ارسال می‌شود.',
+            'همکاران ما قیمت و شرایط را برایتان می‌فرستند.',
+            'پس از تأیید نهایی، رزرو قطعی می‌شود.',
+          ].map((step, i) => (
+            <li class="flex items-start gap-4">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy-700 text-sm font-bold text-white">{i + 1}</span>
+              <p class="pt-1 text-sm leading-7 text-navy-600">{step}</p>
+            </li>
+          ))}
+        </ol>
+        <div class="mt-6">
+          <WhatsAppButton message="سلام، برای استعلام رزرو سفر به وان تماس گرفتم." label="شروع استعلام" size="lg" />
+        </div>
+      </div>
+      <div class="rounded-3xl border border-navy-100 bg-navy-50 p-6 sm:p-8">
+        <h3 class="font-bold text-navy-800">تماس مستقیم با آکای تراول</h3>
+        <div class="mt-4 space-y-3 text-sm">
+          <a href={CONTACT.whatsappUrl} target="_blank" rel="noopener noreferrer" class="flex items-center justify-between rounded-xl bg-white p-4 transition-shadow hover:shadow-sm">
+            <span class="flex items-center gap-3">
+              <svg class="h-5 w-5 text-[#25D366]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2z"/></svg>
+              <span>واتساپ</span>
+            </span>
+            <span class="num-en font-semibold text-navy-800">{CONTACT.whatsappNumber}</span>
+          </a>
+          <a href={CONTACT.phoneUrl} class="flex items-center justify-between rounded-xl bg-white p-4 transition-shadow hover:shadow-sm">
+            <span class="flex items-center gap-3">
+              <svg class="h-5 w-5 text-sky-600" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 5c0 9.94 8.06 18 18 18l1-7-5-1-2 2a14 14 0 0 1-6-6l2-2-1-5-7-1z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+              <span>تلفن دفتر</span>
+            </span>
+            <span class="num-en font-semibold text-navy-800">{CONTACT.phoneLocal}</span>
+          </a>
+          <a href={CONTACT.instagramUrl} target="_blank" rel="noopener noreferrer" class="flex items-center justify-between rounded-xl bg-white p-4 transition-shadow hover:shadow-sm">
+            <span class="flex items-center gap-3">
+              <svg class="h-5 w-5 text-gold-600" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
+              <span>اینستاگرام</span>
+            </span>
+            <span class="num-en font-semibold text-navy-800">{CONTACT.instagramHandle}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14. FAQ -->
+  <section class="container-page mt-16">
+    <div class="mx-auto max-w-3xl">
+      <h2 class="section-title text-center">سوالات متداول</h2>
+      <p class="section-subtitle text-center">پاسخ به پرسش‌های رایج درباره VanFly</p>
+      <div class="mt-6"><Faq items={homeFaq} /></div>
+      <div class="mt-6 text-center">
+        <a href="/faq/" class="text-sm font-semibold text-sky-700 hover:text-sky-800">همه سوالات متداول ←</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15. About Akay Travel & Vanfly -->
+  <section class="container-page mt-16">
+    <div class="grid items-center gap-8 lg:grid-cols-2">
+      <div>
+        <h2 class="section-title">درباره آکای تراول و VanFly</h2>
+        <p class="mt-4 text-sm leading-7 text-navy-600">
+          VanFly یک پلتفرم اطلاعات و استعلام رزرو سفر به وان ترکیه است که توسط شرکت
+          آکای تراول مدیریت می‌شود. دفتر مرکزی آکای تراول در طبقه اول هتل تورال، ارومیه
+          قرار دارد. هدف ما ساده‌سازی سفر مسافران ایرانی به وان با اطلاعات معتبر و
+          هماهنگی از طریق واتساپ است.
+        </p>
+        <p class="mt-3 text-sm leading-7 text-navy-600">
+          VanFly شعبه‌ای در ترکیه ندارد. تمام هماهنگی‌ها از ارومیه انجام می‌شود.
+        </p>
+        <a href="/about-us/" class="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-sky-700 hover:text-sky-800">بیشتر بدانید ←</a>
+      </div>
+      <img src="/images/general/akay-office.svg" alt="دفتر آکای تراول در ارومیه" width="1200" height="800" loading="lazy" class="rounded-3xl border border-navy-100" />
+    </div>
+  </section>
+
+  <!-- 16. Cooperation invitation -->
+  <section class="container-page mt-16">
+    <div class="grid items-center gap-8 rounded-3xl border border-navy-100 bg-white p-6 sm:p-10 lg:grid-cols-2">
+      <img src="/images/general/van-city.svg" alt="شهر وان" width="1200" height="800" loading="lazy" class="rounded-2xl" />
+      <div>
+        <h2 class="section-title">دعوت به همکاری</h2>
+        <p class="mt-3 text-sm leading-7 text-navy-600">
+          اگر آژانس، تورلیدر یا کسب‌وکار فعال در حوزه سفر به وان هستید، از همکاری با شما
+          خوشحال می‌شویم. برای بررسی فرصت‌های همکاری از طریق واتساپ با ما در ارتباط باشید.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <WhatsAppButton message="سلام، برای همکاری با VanFly تماس گرفتم." label="درخواست همکاری" size="lg" />
+          <a href="/cooperation/" class="btn-outline">اطلاعات بیشتر</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 17. Contact info -->
+  <section class="container-page mt-16">
+    <div class="rounded-3xl bg-navy-900 p-6 text-white sm:p-10">
+      <div class="grid gap-6 sm:grid-cols-3">
+        <div>
+          <h3 class="text-sm font-bold text-sky-300">واتساپ</h3>
+          <a href={CONTACT.whatsappUrl} target="_blank" rel="noopener noreferrer" class="mt-2 block text-lg font-bold num-en hover:text-sky-300">{CONTACT.whatsappNumber}</a>
+        </div>
+        <div>
+          <h3 class="text-sm font-bold text-sky-300">تلفن دفتر</h3>
+          <a href={CONTACT.phoneUrl} class="mt-2 block text-lg font-bold num-en hover:text-sky-300">{CONTACT.phoneLocal}</a>
+        </div>
+        <div>
+          <h3 class="text-sm font-bold text-sky-300">نشانی</h3>
+          <p class="mt-2 text-sm leading-6 text-navy-200">{CONTACT.address}</p>
+        </div>
+      </div>
+      <div class="mt-6">
+        <a href="/contact-us/" class="inline-flex items-center gap-2 rounded-lg border border-white/25 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10">صفحه تماس با ما</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 18. CTA -->
+  <CtaSection />
+</Layout>

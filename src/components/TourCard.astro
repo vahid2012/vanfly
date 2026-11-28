@@ -1,0 +1,46 @@
+---
+import { ALL_TOURS } from '../data/tours';
+import { waLink } from '../data/site';
+
+export interface Props {
+  tour: (typeof ALL_TOURS)[number];
+}
+
+const { tour } = Astro.props;
+const message = `سلام، برای شرکت در ${tour.name} درخواست اطلاعات و قیمت دارم.`;
+---
+
+<article class="card card-hover group overflow-hidden">
+  <a href={tour.href} class="block overflow-hidden">
+    <img
+      src={tour.image}
+      alt={tour.imageAlt}
+      width="600"
+      height="400"
+      loading="lazy"
+      decoding="async"
+      class="aspect-[3/2] w-full object-cover transition-transform duration-300 group-hover:scale-105"
+    />
+  </a>
+  <div class="p-5">
+    {tour.season && (
+      <span class="mb-2 inline-block rounded-full bg-gold-100 px-2.5 py-0.5 text-xs font-semibold text-gold-700">{tour.season}</span>
+    )}
+    <h3 class="text-base font-bold text-navy-800">
+      <a href={tour.href} class="transition-colors hover:text-sky-600">{tour.name}</a>
+    </h3>
+    <p class="mt-1.5 text-sm leading-6 text-navy-500 line-clamp-2">{tour.shortDescription}</p>
+    <div class="mt-4 flex items-center justify-between gap-2">
+      <a href={tour.href} class="text-sm font-semibold text-sky-700 hover:text-sky-800">اطلاعات بیشتر ←</a>
+      <a
+        href={waLink(message)}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 rounded-lg bg-[#25D366] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#1fb558]"
+      >
+        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2z"/></svg>
+        استعلام
+      </a>
+    </div>
+  </div>
+</article>

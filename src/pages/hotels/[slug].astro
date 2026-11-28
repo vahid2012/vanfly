@@ -1,0 +1,128 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CtaSection from '../../components/CtaSection.astro';
+import WhatsAppButton from '../../components/WhatsAppButton.astro';
+import HotelInquiryForm from '../../components/HotelInquiryForm.astro';
+import HotelCard from '../../components/HotelCard.astro';
+import Faq from '../../components/Faq.astro';
+import { HOTELS } from '../../data/hotels';
+import type { Hotel } from '../../data/hotels';
+
+export function getStaticPaths() {
+  return HOTELS.map((hotel) => ({
+    params: { slug: hotel.slug },
+    props: { hotel },
+  }));
+}
+
+const { hotel } = Astro.props as { hotel: Hotel };
+const message = `سلام، برای رزرو هتل ${hotel.name} در وان درخواست استعلام دارم.`;
+const otherHotels = HOTELS.filter((h) => h.slug !== hotel.slug).slice(0, 3);
+---
+
+<Layout
+  title={`${hotel.name} — هتل وان`}
+  description={hotel.metaDescription}
+  image="/og-default.svg"
+>
+  <PageHero
+    title={hotel.name}
+    subtitle={hotel.nameFa}
+    image={hotel.image}
+    imageAlt={hotel.imageAlt}
+  />
+  <Breadcrumbs items={[
+    { label: 'صفحه اصلی', href: '/' },
+    { label: 'هتل‌های وان', href: '/hotels/' },
+    { label: hotel.name },
+  ]} />
+
+  <section class="container-page mt-10">
+    <div class="grid gap-8 lg:grid-cols-3">
+      <div class="lg:col-span-2 space-y-6">
+        <div class="card p-6 sm:p-8">
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-bold text-navy-800">درباره هتل</h2>
+            <span class="rounded-full bg-gold-100 px-3 py-1 text-sm font-bold text-gold-700" title="دسته قیمت نسبی">{hotel.priceCategory}</span>
+          </div>
+          <p class="mt-3 text-sm leading-7 text-navy-600">{hotel.description}</p>
+
+          <h3 class="mt-6 font-bold text-navy-800">ویژگی‌ها</h3>
+          <ul class="mt-3 flex flex-wrap gap-2">
+            {hotel.highlights.map((h) => (
+              <li class="rounded-full bg-navy-50 px-3 py-1 text-sm text-navy-600">{h}</li>
+            ))}
+          </ul>
+
+          {hotel.sections.map((section) => (
+            <div class="mt-6">
+              <h2 class="text-lg font-bold text-navy-800">{section.heading}</h2>
+              {section.paragraphs.map((p) => (
+                <p class="mt-3 text-sm leading-7 text-navy-600" set:html={p} />
+              ))}
+            </div>
+          ))}
+
+          <div class="mt-6 rounded-xl bg-navy-50 p-4 text-sm leading-7 text-navy-600">
+            <p class="font-semibold text-navy-700">قیمت نهایی اقامت: استعلام روز به دلار آمریکا (USD)</p>
+            <p class="mt-1">
+              دسته قیمت ({hotel.priceCategory}) نشان‌دهنده رده نسبی هتل است، نه قیمت قطعی. قیمت
+              دقیق پس از تعیین تاریخ و تعداد مسافر از طریق واتساپ اعلام می‌شود.
+            </p>
+          </div>
+
+          <div class="mt-6">
+            <WhatsAppButton message={message} label="استعلام قیمت این هتل" size="lg" />
+          </div>
+        </div>
+
+        {hotel.faqs.length > 0 && (
+          <div>
+            <h2 class="mb-4 text-lg font-bold text-navy-800">سوالات متداول</h2>
+            <Faq items={hotel.faqs} />
+          </div>
+        )}
+
+        <div id="inquiry" class="scroll-mt-24">
+          <HotelInquiryForm hotelName={hotel.name} />
+        </div>
+      </div>
+
+      <aside class="space-y-4">
+        <div class="card p-5">
+          <h3 class="font-bold text-navy-800">هتل‌های دیگر وان</h3>
+          <ul class="mt-3 space-y-2 text-sm">
+            {otherHotels.map((h) => (
+              <li><a href={h.href} class="text-navy-600 hover:text-sky-700">{h.name}</a></li>
+            ))}
+          </ul>
+          <a href="/hotels/" class="mt-3 block text-sm font-semibold text-sky-700 hover:text-sky-800">همه هتل‌ها ←</a>
+        </div>
+        <div class="card p-5">
+          <h3 class="font-bold text-navy-800">صفحات مرتبط</h3>
+          <ul class="mt-3 space-y-2 text-sm">
+            <li><a href="/services/van-daily-tours/" class="text-navy-600 hover:text-sky-700">تورهای روزانه وان</a></li>
+            <li><a href="/tours/van-shopping-tour/" class="text-navy-600 hover:text-sky-700">تور خرید وان</a></li>
+            <li><a href="/guide/van-airport-guide/" class="text-navy-600 hover:text-sky-700">راهنمای فرودگاه وان</a></li>
+            <li><a href="/services/urmia-to-van-airport-taxi/" class="text-navy-600 hover:text-sky-700">تاکسی ارومیه به فرودگاه وان</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="container-page mt-12">
+    <h2 class="section-title">هتل‌های پیشنهادی دیگر</h2>
+    <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {otherHotels.map((h) => <HotelCard hotel={h} />)}
+    </div>
+  </section>
+
+  <CtaSection
+    title="برای رزرو این هتل از طریق واتساپ اقدام کنید"
+    message={message}
+    label="استعلام هتل"
+  />
+</Layout>

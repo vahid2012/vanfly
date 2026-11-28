@@ -1,0 +1,89 @@
+---
+import { waLink } from '../data/site';
+
+export interface Props {
+  hotelName: string;
+}
+
+const { hotelName } = Astro.props;
+---
+
+<form
+  id="hotel-inquiry-form"
+  class="card p-6 sm:p-8"
+  data-wa-base={waLink('')}
+  data-hotel-name={hotelName}
+>
+  <h2 class="text-xl font-bold text-navy-800">فرم استعلام هتل</h2>
+  <p class="mt-1 text-sm text-navy-500">پس از پر کردن فرم، پیام شما به واتساپ ارسال می‌شود.</p>
+
+  <div class="mt-6 grid gap-4 sm:grid-cols-2">
+    <div class="sm:col-span-2">
+      <label class="mb-1.5 block text-sm font-medium text-navy-700" for="hi-hotel">نام هتل</label>
+      <input id="hi-hotel" type="text" value={hotelName} readonly class="w-full rounded-lg border border-navy-200 bg-navy-50 px-3 py-2.5 text-sm text-navy-700" />
+    </div>
+    <div>
+      <label class="mb-1.5 block text-sm font-medium text-navy-700" for="hi-checkin">تاریخ ورود</label>
+      <input id="hi-checkin" type="date" class="w-full rounded-lg border border-navy-200 bg-white px-3 py-2.5 text-sm text-navy-800" />
+    </div>
+    <div>
+      <label class="mb-1.5 block text-sm font-medium text-navy-700" for="hi-checkout">تاریخ خروج</label>
+      <input id="hi-checkout" type="date" class="w-full rounded-lg border border-navy-200 bg-white px-3 py-2.5 text-sm text-navy-800" />
+    </div>
+    <div>
+      <label class="mb-1.5 block text-sm font-medium text-navy-700" for="hi-rooms">تعداد اتاق</label>
+      <input id="hi-rooms" type="number" min="1" value="1" class="w-full rounded-lg border border-navy-200 bg-white px-3 py-2.5 text-sm text-navy-800" />
+    </div>
+    <div class="grid grid-cols-2 gap-3">
+      <div>
+        <label class="mb-1.5 block text-sm font-medium text-navy-700" for="hi-adults">بزرگسال</label>
+        <input id="hi-adults" type="number" min="1" value="2" class="w-full rounded-lg border border-navy-200 bg-white px-3 py-2.5 text-sm text-navy-800" />
+      </div>
+      <div>
+        <label class="mb-1.5 block text-sm font-medium text-navy-700" for="hi-children">کودک</label>
+        <input id="hi-children" type="number" min="0" value="0" class="w-full rounded-lg border border-navy-200 bg-white px-3 py-2.5 text-sm text-navy-800" />
+      </div>
+    </div>
+    <div class="sm:col-span-2">
+      <label class="mb-1.5 block text-sm font-medium text-navy-700" for="hi-name">نام و نام خانوادگی</label>
+      <input id="hi-name" type="text" placeholder="نام شما" class="w-full rounded-lg border border-navy-200 bg-white px-3 py-2.5 text-sm text-navy-800" />
+    </div>
+    <div class="sm:col-span-2">
+      <label class="mb-1.5 block text-sm font-medium text-navy-700" for="hi-note">درخواست تکمیلی</label>
+      <textarea id="hi-note" rows="3" placeholder="درخواست‌های خاص خود را بنویسید" class="w-full rounded-lg border border-navy-200 bg-white px-3 py-2.5 text-sm text-navy-800"></textarea>
+    </div>
+  </div>
+
+  <button type="submit" class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#25D366] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1fb558] sm:w-auto">
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2z"/></svg>
+    ارسال درخواست به واتساپ
+  </button>
+</form>
+
+<script>
+  function initHotelForm() {
+    const form = document.getElementById('hotel-inquiry-form') as HTMLFormElement | null;
+    if (!form) return;
+    const base = form.dataset.waBase || '';
+    const hotelName = form.dataset.hotelName || '';
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = (id: string) => (document.getElementById(id) as HTMLInputElement | HTMLTextAreaElement | null)?.value || '';
+      const lines = [
+        'سلام، برای رزرو هتل درخواست استعلام دارم.',
+        `هتل: ${hotelName}`,
+        `تاریخ ورود: ${val('hi-checkin') || '-'}`,
+        `تاریخ خروج: ${val('hi-checkout') || '-'}`,
+        `تعداد اتاق: ${val('hi-rooms') || '-'}`,
+        `بزرگسال: ${val('hi-adults') || '-'}`,
+        `کودک: ${val('hi-children') || '-'}`,
+        `نام: ${val('hi-name') || '-'}`,
+        `درخواست تکمیلی: ${val('hi-note') || '-'}`,
+      ];
+      const url = base + encodeURIComponent(lines.join('\n'));
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+  }
+  initHotelForm();
+  document.addEventListener('astro:after-swap', initHotelForm);
+</script>

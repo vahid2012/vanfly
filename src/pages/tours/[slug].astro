@@ -1,0 +1,117 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CtaSection from '../../components/CtaSection.astro';
+import WhatsAppButton from '../../components/WhatsAppButton.astro';
+import TourInquiryForm from '../../components/TourInquiryForm.astro';
+import TourCard from '../../components/TourCard.astro';
+import Faq from '../../components/Faq.astro';
+import { ALL_TOURS, EDUCATIONAL_TOURS, SEASONAL_TOURS } from '../../data/tours';
+import type { Tour } from '../../data/tours';
+
+export function getStaticPaths() {
+  return ALL_TOURS.map((tour) => ({
+    params: { slug: tour.slug },
+    props: { tour },
+  }));
+}
+
+const { tour } = Astro.props as { tour: Tour };
+const message = `سلام، برای شرکت در ${tour.name} درخواست اطلاعات و قیمت دارم.`;
+const otherTours = (tour.category === 'educational' ? EDUCATIONAL_TOURS : SEASONAL_TOURS)
+  .filter((t) => t.slug !== tour.slug).slice(0, 3);
+const isEdu = tour.category === 'educational';
+---
+
+<Layout
+  title={tour.name}
+  description={tour.metaDescription}
+  image="/og-default.svg"
+>
+  <PageHero
+    title={tour.name}
+    subtitle={isEdu ? 'تور تخصصی و آموزشی وان' : 'تور فصلی وان'}
+    image={tour.image}
+    imageAlt={tour.imageAlt}
+  />
+  <Breadcrumbs items={[
+    { label: 'صفحه اصلی', href: '/' },
+    { label: 'تورها و گردشگری', href: '/services/' },
+    ...(isEdu ? [{ label: 'تورهای آموزشی', href: '/tours/professional-educational-tours/' }] : []),
+    { label: tour.name },
+  ]} />
+
+  <section class="container-page mt-10">
+    <div class="grid gap-8 lg:grid-cols-3">
+      <div class="lg:col-span-2 space-y-6">
+        <div class="card p-6 sm:p-8">
+          <h2 class="text-lg font-bold text-navy-800">درباره این تور</h2>
+          <p class="mt-3 text-sm leading-7 text-navy-600">{tour.description}</p>
+
+          {tour.sections.map((section) => (
+            <div class="mt-6">
+              <h2 class="text-lg font-bold text-navy-800">{section.heading}</h2>
+              {section.paragraphs.map((p) => (
+                <p class="mt-3 text-sm leading-7 text-navy-600" set:html={p} />
+              ))}
+            </div>
+          ))}
+
+          <div class="mt-6 rounded-xl bg-navy-50 p-4 text-sm text-navy-600">
+            <p>
+              توجه: برنامه تور صرفاً یک پیشنهاد است و تا پیش از تأیید نهایی از طریق واتساپ
+              قطعی نیست. VanFly تاریخ رفتار، ظرفیت یا قیمت ثابتی را به‌صورت خودکار نمایش نمی‌دهد.
+            </p>
+          </div>
+
+          <div class="mt-6">
+            <WhatsAppButton message={message} label="استعلام این تور" size="lg" />
+          </div>
+        </div>
+
+        {tour.faqs.length > 0 && (
+          <div>
+            <h2 class="mb-4 text-lg font-bold text-navy-800">سوالات متداول</h2>
+            <Faq items={tour.faqs} />
+          </div>
+        )}
+
+        <div id="inquiry" class="scroll-mt-24">
+          <TourInquiryForm tourName={tour.name} />
+        </div>
+      </div>
+
+      <aside class="space-y-4">
+        <div class="card p-5">
+          <h3 class="font-bold text-navy-800">تورهای دیگر</h3>
+          <ul class="mt-3 space-y-2 text-sm">
+            {otherTours.map((t) => (
+              <li><a href={t.href} class="text-navy-600 hover:text-sky-700">{t.name}</a></li>
+            ))}
+          </ul>
+          <a href="/tours/professional-educational-tours/" class="mt-3 block text-sm font-semibold text-sky-700 hover:text-sky-800">همه تورها ←</a>
+        </div>
+        <div class="card p-5">
+          <h3 class="font-bold text-navy-800">صفحات مرتبط</h3>
+          <ul class="mt-3 space-y-2 text-sm">
+            <li><a href="/hotels/" class="text-navy-600 hover:text-sky-700">هتل‌های وان</a></li>
+            <li><a href="/van-flights/" class="text-navy-600 hover:text-sky-700">پروازهای وان</a></li>
+            <li><a href="/guide/best-time-to-visit-van/" class="text-navy-600 hover:text-sky-700">بهترین زمان سفر به وان</a></li>
+            {isEdu && <li><a href="/tours/professional-educational-tours/" class="text-navy-600 hover:text-sky-700">تورهای تخصصی و آموزشی</a></li>}
+            {!isEdu && <li><a href="/services/van-daily-tours/" class="text-navy-600 hover:text-sky-700">تورهای روزانه وان</a></li>}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="container-page mt-12">
+    <h2 class="section-title">تورهای پیشنهادی</h2>
+    <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {otherTours.map((t) => <TourCard tour={t} />)}
+    </div>
+  </section>
+
+  <CtaSection message={message} label="استعلام تور" />
+</Layout>

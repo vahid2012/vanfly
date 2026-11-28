@@ -1,0 +1,96 @@
+---
+import { waLink } from '../data/site';
+
+export interface Props {
+  serviceName?: string;
+}
+
+const { serviceName = 'تاکسی ارومیه به فرودگاه وان' } = Astro.props;
+---
+
+<form
+  id="taxi-inquiry-form"
+  class="card p-6 sm:p-8"
+  data-wa-base={waLink('')}
+  data-service-name={serviceName}
+>
+  <h2 class="text-xl font-bold text-navy-800">فرم استعلام ترانسفر</h2>
+  <p class="mt-1 text-sm text-navy-500">پس از پر کردن فرم، پیام شما به واتساپ ارسال می‌شود. رزرو پس از تأیید نهایی قطعی می‌شود.</p>
+
+  <div class="mt-6 grid gap-4 sm:grid-cols-2">
+    <div class="sm:col-span-2">
+      <label class="mb-1.5 block text-sm font-medium text-navy-700" for="ti-pickup">محل سوار شدن در ارومیه</label>
+      <input id="ti-pickup" type="text" placeholder="مثلاً: میدان آجریان، خیابان امام" class="w-full rounded-lg border border-navy-200 bg-white px-3 py-2.5 text-sm text-navy-800" />
+    </div>
+    <div>
+      <label class="mb-1.5 block text-sm font-medium text-navy-700" for="ti-date">تاریخ سفر</label>
+      <input id="ti-date" type="date" class="w-full rounded-lg border border-navy-200 bg-white px-3 py-2.5 text-sm text-navy-800" />
+    </div>
+    <div>
+      <label class="mb-1.5 block text-sm font-medium text-navy-700" for="ti-time">ساعت پیشنهادی برداشت</label>
+      <input id="ti-time" type="time" class="w-full rounded-lg border border-navy-200 bg-white px-3 py-2.5 text-sm text-navy-800" />
+    </div>
+    <div>
+      <label class="mb-1.5 block text-sm font-medium text-navy-700" for="ti-passengers">تعداد مسافران</label>
+      <input id="ti-passengers" type="number" min="1" value="1" class="w-full rounded-lg border border-navy-200 bg-white px-3 py-2.5 text-sm text-navy-800" />
+    </div>
+    <div>
+      <label class="mb-1.5 block text-sm font-medium text-navy-700" for="ti-suitcases">تعداد چمدان</label>
+      <input id="ti-suitcases" type="number" min="0" value="1" class="w-full rounded-lg border border-navy-200 bg-white px-3 py-2.5 text-sm text-navy-800" />
+    </div>
+    <div class="sm:col-span-2">
+      <label class="mb-1.5 block text-sm font-medium text-navy-700" for="ti-journey">نوع سفر</label>
+      <select id="ti-journey" class="w-full rounded-lg border border-navy-200 bg-white px-3 py-2.5 text-sm text-navy-800">
+        <option value="یک‌طرفه">یک‌طرفه (ارومیه به فرودگاه وان)</option>
+        <option value="رفت‌وبرگشت">رفت‌وبرگشت</option>
+      </select>
+    </div>
+    <div>
+      <label class="mb-1.5 block text-sm font-medium text-navy-700" for="ti-flight">ساعت پرواز (در صورت وجود)</label>
+      <input id="ti-flight" type="time" class="w-full rounded-lg border border-navy-200 bg-white px-3 py-2.5 text-sm text-navy-800" />
+    </div>
+    <div>
+      <label class="mb-1.5 block text-sm font-medium text-navy-700" for="ti-name">نام و نام خانوادگی</label>
+      <input id="ti-name" type="text" placeholder="نام شما" class="w-full rounded-lg border border-navy-200 bg-white px-3 py-2.5 text-sm text-navy-800" />
+    </div>
+    <div class="sm:col-span-2">
+      <label class="mb-1.5 block text-sm font-medium text-navy-700" for="ti-note">درخواست تکمیلی</label>
+      <textarea id="ti-note" rows="3" placeholder="درخواست‌های خاص خود را بنویسید" class="w-full rounded-lg border border-navy-200 bg-white px-3 py-2.5 text-sm text-navy-800"></textarea>
+    </div>
+  </div>
+
+  <button type="submit" class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#25D366] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1fb558] sm:w-auto">
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2z"/></svg>
+    ارسال درخواست به واتساپ
+  </button>
+</form>
+
+<script>
+  function initTaxiForm() {
+    const form = document.getElementById('taxi-inquiry-form') as HTMLFormElement | null;
+    if (!form) return;
+    const base = form.dataset.waBase || '';
+    const serviceName = form.dataset.serviceName || '';
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = (id: string) => (document.getElementById(id) as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | null)?.value || '';
+      const lines = [
+        'سلام، برای رزرو تاکسی ارومیه به فرودگاه وان درخواست استعلام دارم.',
+        `خدمت: ${serviceName}`,
+        `محل برداشت: ${val('ti-pickup') || '-'}`,
+        `تاریخ سفر: ${val('ti-date') || '-'}`,
+        `ساعت برداشت: ${val('ti-time') || '-'}`,
+        `تعداد مسافران: ${val('ti-passengers') || '-'}`,
+        `تعداد چمدان: ${val('ti-suitcases') || '-'}`,
+        `نوع سفر: ${val('ti-journey') || '-'}`,
+        `ساعت پرواز: ${val('ti-flight') || '-'}`,
+        `نام: ${val('ti-name') || '-'}`,
+        `درخواست تکمیلی: ${val('ti-note') || '-'}`,
+      ];
+      const url = base + encodeURIComponent(lines.join('\n'));
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+  }
+  initTaxiForm();
+  document.addEventListener('astro:after-swap', initTaxiForm);
+</script>

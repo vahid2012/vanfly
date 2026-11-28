@@ -1,0 +1,114 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import { CONTACT } from '../data/site';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'حریم خصوصی — VanFly',
+  description: 'سیاست حریم خصوصی VanFly — نحوه جمع‌آوری و استفاده از اطلاعات کاربران.',
+};
+---
+
+<Layout
+  title="حریم خصوصی — سیاست حریم خصوصی VanFly"
+  description="سیاست حریم خصوصی VanFly — نحوه جمع‌آوری و استفاده از اطلاعات کاربران. این سایت دارای سیستم ثبت‌نام یا پایگاه داده نیست."
+  image="/og-default.svg"
+  jsonLd={jsonLd}
+>
+  <PageHero
+    title="حریم خصوصی"
+    subtitle="سیاست حریم خصوصی VanFly"
+    image="/images/general/van-city.svg"
+    imageAlt="وان ترکیه"
+  />
+  <Breadcrumbs items={[{ label: 'صفحه اصلی', href: '/' }, { label: 'حریم خصوصی' }]} />
+
+  <section class="container-page mt-10">
+    <div class="mx-auto max-w-3xl space-y-6 text-sm leading-7 text-navy-600">
+      <div class="card p-6 sm:p-8">
+        <h2 class="text-lg font-bold text-navy-800">کلیات</h2>
+        <p class="mt-3">
+          VanFly به حریم خصوصی کاربران احترام می‌گذارد. این سایت در فاز فعلی دارای
+          سیستم ثبت‌نام کاربری، پایگاه داده یا درگاه پرداخت آنلاین نیست. اطلاعات شخصی شما
+          تنها زمانی جمع‌آوری می‌شود که خودتان از طریق واتساپ با ما در ارتباط قرار بگیرید.
+        </p>
+        <p class="mt-3">
+          VanFly توسط آکای تراول از ارومیه، ایران مدیریت می‌شود. برای اطلاعات بیشتر درباره
+          VanFly، به صفحه <a href="/about-us/" class="text-sky-700 hover:text-sky-800">درباره ما</a>
+          مراجعه کنید.
+        </p>
+      </div>
+
+      <div class="card p-6 sm:p-8">
+        <h2 class="text-lg font-bold text-navy-800">اطلاعات جمع‌آوری‌شده</h2>
+        <p class="mt-3">
+          VanFly به‌صورت خودکار اطلاعات شخصی شما را جمع‌آوری نمی‌کند. هنگام ارسال
+          درخواست از طریق واتساپ، اطلاعاتی که خودتان ارائه می‌دهید (مانند نام، تاریخ سفر
+          و تعداد مسافران) صرفاً برای هماهنگی رزرو استفاده می‌شود.
+        </p>
+        <p class="mt-3">
+          این اطلاعات در سامانه واتساپ ذخیره می‌شوند و VanFly به آن‌ها دسترسی مستقیم
+          ندارد. پس از انجام هماهنگی، اطلاعات موردنیاز برای رزرو استفاده و سپس در دسترس
+          همکاران ما قرار می‌گیرند.
+        </p>
+      </div>
+
+      <div class="card p-6 sm:p-8">
+        <h2 class="text-lg font-bold text-navy-800">کوکی‌ها و تحلیل</h2>
+        <p class="mt-3">
+          این سایت ممکن است از کوکی‌های ضروری برای عملکرد صحیح استفاده کند. ابزار تحلیلی
+          در فاز فعلی فعال نیست. VanFly اطلاعات مرورگری شما را برای تبلیغات هدفمند ردیابی
+          یا به اشتراک نمی‌گذارد.
+        </p>
+      </div>
+
+      <div class="card p-6 sm:p-8">
+        <h2 class="text-lg font-bold text-navy-800">اشتراک‌گذاری اطلاعات</h2>
+        <p class="mt-3">
+          VanFly اطلاعات شخصی شما را به اشتراک نمی‌گذارد، مگر در حد لازم برای هماهنگی
+          رزرو با ارائه‌دهندگان خدمات (مانند هتل‌ها یا شرکت‌های حمل‌ونقل). در این موارد
+          نیز تنها اطلاعات لازم برای انجام رزرو به اشتراک گذاشته می‌شود.
+        </p>
+      </div>
+
+      <div class="card p-6 sm:p-8">
+        <h2 class="text-lg font-bold text-navy-800">حقوق کاربر</h2>
+        <p class="mt-3">
+          شما می‌توانید هر زمان درخواست کنید که اطلاعاتی که از طریق واتساپ به اشتراک
+          گذاشته‌اید در هماهنگی رزرو استفاده نشود. برای این کار، کافی است از طریق واتساپ
+            درخواست خود را اعلام کنید.
+        </p>
+      </div>
+
+      <div class="card p-6 sm:p-8">
+        <h2 class="text-lg font-bold text-navy-800">تغییرات سیاست حریم خصوصی</h2>
+        <p class="mt-3">
+          VanFly ممکن است این سیاست را در آینده به‌روزرسانی کند. تغییرات در همین صفحه
+          منتشر می‌شوند. توصیه می‌شود برای اطلاع از تغییرات، این صفحه را بازدید کنید.
+        </p>
+      </div>
+
+      <div class="card p-6 sm:p-8">
+        <h2 class="text-lg font-bold text-navy-800">تماس</h2>
+        <p class="mt-3">
+          برای هرگونه پرسش درباره حریم خصوصی، از طریق واتساپ با شماره
+          <a href={CONTACT.whatsappUrl} target="_blank" rel="noopener noreferrer" class="num-en font-semibold text-navy-800 hover:text-sky-700">{CONTACT.whatsappNumber}</a>
+          در ارتباط باشید. همچنین می‌توانید به صفحه
+          <a href="/contact-us/" class="text-sky-700 hover:text-sky-800">تماس با ما</a>
+          مراجعه کنید.
+        </p>
+        <div class="mt-5">
+          <WhatsAppButton
+            message="سلام، برای پرسش درباره حریم خصوصی تماس گرفتم."
+            label="پرسش در واتساپ"
+            size="lg"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

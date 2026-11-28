@@ -1,0 +1,163 @@
+---
+import { NAV } from '../data/nav';
+import { CONTACT, waLink } from '../data/site';
+
+const currentPath = Astro.url.pathname;
+const isHome = currentPath === '/';
+const waMessage = 'سلام، برای استعلام رزرو و اطلاعات بیشتر تماس گرفتم.';
+---
+
+<header
+  id="site-header"
+  class="sticky top-0 z-50 border-b border-navy-100/80 bg-white/95 backdrop-blur-md transition-shadow"
+>
+  <div class="container-page flex h-16 items-center justify-between gap-4 lg:h-20">
+    <!-- Logo -->
+    <a href="/" class="flex shrink-0 items-center gap-2" aria-label="VanFly — صفحه اصلی">
+      <img src="/logo.svg" width="140" height="32" alt="VanFly" class="h-8 w-auto lg:h-9" />
+    </a>
+
+    <!-- Desktop nav -->
+    <nav class="hidden lg:block" aria-label="ناوبری اصلی">
+      <ul class="flex items-center gap-1">
+        {
+          NAV.map((item) => (
+            <li class="group relative">
+              <a
+                href={item.href}
+                class={`flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-navy-700 transition-colors hover:bg-navy-50 hover:text-navy-900 ${
+                  currentPath === item.href || currentPath.startsWith(item.href) ? 'text-navy-900' : ''
+                }`}
+                aria-current={currentPath === item.href ? 'page' : undefined}
+              >
+                {item.label}
+                {item.children && (
+                  <svg
+                    class="h-3.5 w-3.5 opacity-60 transition-transform group-hover:rotate-180"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                )}
+              </a>
+              {item.children && (
+                <ul class="invisible absolute right-0 top-full z-50 w-64 translate-y-1 rounded-xl border border-navy-100 bg-white p-2 opacity-0 shadow-lg transition-all duration-150 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                  {item.children.map((child) => (
+                    <li>
+                      <a
+                        href={child.href}
+                        class={`block rounded-lg px-3 py-2 text-sm text-navy-600 transition-colors hover:bg-navy-50 hover:text-navy-900 ${
+                          currentPath === child.href ? 'bg-navy-50 font-medium text-navy-900' : ''
+                        }`}
+                      >
+                        {child.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <!-- Actions -->
+    <div class="flex items-center gap-2">
+      <a
+        href={waLink(waMessage)}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hidden items-center gap-2 rounded-lg bg-[#25D366] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#1fb558] sm:inline-flex"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 1.67c2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.42 5.82c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24z"/>
+        </svg>
+        استعلام واتساپ
+      </a>
+
+      <!-- Mobile toggle -->
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="inline-flex items-center justify-center rounded-lg p-2 text-navy-700 transition-colors hover:bg-navy-50 lg:hidden"
+        aria-label="باز کردن منو"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div
+    id="mobile-menu"
+    class="hidden border-t border-navy-100 bg-white lg:hidden"
+  >
+    <nav class="container-page max-h-[80vh] overflow-y-auto py-4" aria-label="ناوبری موبایل">
+      <ul class="space-y-1">
+        {
+          NAV.map((item) => (
+            <li>
+              <details class="group">
+                <summary class="flex cursor-pointer items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium text-navy-800 hover:bg-navy-50">
+                  <a href={item.href} class="flex-1">{item.label}</a>
+                  {item.children && (
+                    <svg class="h-4 w-4 shrink-0 opacity-60 transition-transform group-open:rotate-180" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  )}
+                </summary>
+                {item.children && (
+                  <ul class="mr-3 mt-1 space-y-0.5 border-r border-navy-100 pr-3">
+                    {item.children.map((child) => (
+                      <li>
+                        <a
+                          href={child.href}
+                          class={`block rounded-lg px-3 py-2 text-sm text-navy-600 hover:bg-navy-50 hover:text-navy-900 ${
+                            currentPath === child.href ? 'bg-navy-50 font-medium text-navy-900' : ''
+                          }`}
+                        >
+                          {child.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </details>
+            </li>
+          ))
+        }
+      </ul>
+      <a
+        href={waLink(waMessage)}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-4 flex w-full items-center justify-center gap-2 rounded-lg bg-[#25D366] px-4 py-3 text-sm font-semibold text-white"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2z"/>
+        </svg>
+        استعلام و رزرو از طریق واتساپ
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('mobile-menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  if (toggle && menu) {
+    toggle.addEventListener('click', () => {
+      const isOpen = !menu.classList.contains('hidden');
+      menu.classList.toggle('hidden');
+      toggle.setAttribute('aria-expanded', String(!isOpen));
+      toggle.setAttribute('aria-label', isOpen ? 'باز کردن منو' : 'بستن منو');
+    });
+  }
+</script>

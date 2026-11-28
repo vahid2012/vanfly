@@ -1,0 +1,103 @@
+---
+import { NAV } from '../data/nav';
+import { CONTACT, waLink } from '../data/site';
+import { FLIGHT_ROUTES } from '../data/flights';
+import { HOTELS } from '../data/hotels';
+
+const year = new Date().getFullYear();
+const waMessage = 'سلام، برای استعلام و اطلاعات بیشتر تماس گرفتم.';
+
+const flightsMenu = NAV.find((n) => n.label === 'پروازهای وان');
+const hotelsMenu = NAV.find((n) => n.label === 'هتل‌های وان');
+const toursMenu = NAV.find((n) => n.label === 'تورها و گردشگری');
+const servicesMenu = NAV.find((n) => n.label === 'خدمات ویژه');
+const guideMenu = NAV.find((n) => n.label === 'راهنمای سفر');
+---
+
+<footer class="mt-20 border-t border-navy-100 bg-navy-900 text-navy-100">
+  <div class="container-page py-12">
+    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      <!-- Brand -->
+      <div class="sm:col-span-2 lg:col-span-1">
+        <img src="/logo.svg" width="160" height="36" alt="VanFly" class="h-9 w-auto brightness-0 invert" />
+        <p class="mt-4 text-sm leading-7 text-navy-200">
+          VanFly مرکز اطلاعات و استعلام رزرو پرواز، هتل و تور وان ترکیه است. این پلتفرم توسط
+          شرکت آکای تراول مدیریت می‌شود.
+        </p>
+        <a
+          href={waLink(waMessage)}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#25D366] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1fb558]"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2z"/>
+          </svg>
+          استعلام واتساپ
+        </a>
+      </div>
+
+      <!-- Flights -->
+      <div>
+        <h2 class="text-sm font-bold text-white">پروازهای وان</h2>
+        <ul class="mt-4 space-y-2 text-sm">
+          {flightsMenu?.children?.slice(0, 6).map((c) => (
+            <li>
+              <a href={c.href} class="text-navy-200 transition-colors hover:text-white">{c.label}</a>
+            </li>
+          ))}
+          <li><a href="/van-flights/" class="text-sky-300 hover:text-sky-200">همه پروازها ←</a></li>
+        </ul>
+      </div>
+
+      <!-- Hotels + tours -->
+      <div>
+        <h2 class="text-sm font-bold text-white">هتل‌ها و تورها</h2>
+        <ul class="mt-4 space-y-2 text-sm">
+          <li><a href="/hotels/" class="text-navy-200 hover:text-white">همه هتل‌های وان</a></li>
+          <li><a href="/services/" class="text-navy-200 hover:text-white">خدمات گردشگری</a></li>
+          <li><a href="/tours/nowruz-tour-van/" class="text-navy-200 hover:text-white">تور نوروز وان</a></li>
+          <li><a href="/tours/van-shopping-tour/" class="text-navy-200 hover:text-white">تور خرید وان</a></li>
+          <li><a href="/tours/professional-educational-tours/" class="text-navy-200 hover:text-white">تورهای آموزشی</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h2 class="text-sm font-bold text-white">تماس با ما</h2>
+        <ul class="mt-4 space-y-3 text-sm">
+          <li>
+            <a href={CONTACT.whatsappUrl} target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-navy-200 hover:text-white">
+              <svg class="h-4 w-4 text-[#25D366]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2z"/></svg>
+              <span class="num-en">{CONTACT.whatsappNumber}</span>
+              <span class="text-navy-300">(واتساپ)</span>
+            </a>
+          </li>
+          <li>
+            <a href={CONTACT.phoneUrl} class="flex items-center gap-2 text-navy-200 hover:text-white">
+              <svg class="h-4 w-4 text-sky-300" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 5c0 9.94 8.06 18 18 18l1-7-5-1-2 2a14 14 0 0 1-6-6l2-2-1-5-7-1z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+              <span class="num-en">{CONTACT.phoneLocal}</span>
+              <span class="text-navy-300">(تلفن دفتر)</span>
+            </a>
+          </li>
+          <li>
+            <a href={CONTACT.instagramUrl} target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-navy-200 hover:text-white">
+              <svg class="h-4 w-4 text-gold-400" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
+              <span class="num-en">{CONTACT.instagramHandle}</span>
+            </a>
+          </li>
+          <li class="pt-2 text-navy-300 leading-6">{CONTACT.address}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-col items-center justify-between gap-4 border-t border-navy-800 pt-6 text-xs text-navy-300 sm:flex-row">
+      <p>© {year} VanFly — همه حقوق محفوظ است. ثبت توسط آکای تراول.</p>
+      <nav class="flex gap-4" aria-label="پیوندهای کمکی">
+        <a href="/faq/" class="hover:text-white">سوالات متداول</a>
+        <a href="/privacy-policy/" class="hover:text-white">حریم خصوصی</a>
+        <a href="/about-us/" class="hover:text-white">درباره ما</a>
+      </nav>
+    </div>
+  </div>
+</footer>

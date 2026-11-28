@@ -1,0 +1,54 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import TourCard from '../../components/TourCard.astro';
+import CtaSection from '../../components/CtaSection.astro';
+import { EDUCATIONAL_TOURS, SEASONAL_TOURS } from '../../data/tours';
+---
+
+<Layout
+  title="تورهای تخصصی و آموزشی وان"
+  description="تورهای تخصصی و آموزشی وان — آرایشگران، ناخن، میکاپ، پوست، مردانه، مد و کارگاه‌های تجاری."
+  image="/og-default.svg"
+>
+  <PageHero
+    title="تورهای تخصصی و آموزشی وان"
+    subtitle="دوره‌ها و کارگاه‌های حرفه‌ای در وان"
+    image="/images/tours/hairdressers.svg"
+    imageAlt="تورهای آموزشی وان"
+  />
+  <Breadcrumbs items={[
+    { label: 'صفحه اصلی', href: '/' },
+    { label: 'تورها و گردشگری', href: '/services/' },
+    { label: 'تورهای تخصصی و آموزشی' },
+  ]} />
+
+  <section class="container-page mt-10">
+    <p class="max-w-3xl text-sm leading-7 text-navy-600">
+      تورهای تخصصی و آموزشی وان برای علاقه‌مندان به ارتقاء مهارت در حوزه‌های زیبایی، مد
+      و کسب‌وکار طراحی شده است. هر تور شامل کارگاه آموزشی، بازدید تخصصی و اقامت در وان
+      است. برای اطلاع از برنامه و هزینه، از طریق واتساپ استعلام بگیرید.
+    </p>
+  </section>
+
+  <section class="container-page mt-8">
+    <h2 class="section-title">تورهای آموزشی</h2>
+    <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {EDUCATIONAL_TOURS.map((tour) => <TourCard tour={tour} />)}
+    </div>
+  </section>
+
+  <section class="container-page mt-12">
+    <h2 class="section-title">تورهای فصلی</h2>
+    <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {SEASONAL_TOURS.map((tour) => <TourCard tour={tour} />)}
+    </div>
+  </section>
+
+  <CtaSection
+    title="برای استعلام تور آموزشی از طریق واتساپ اقدام کنید"
+    message="سلام، برای شرکت در تور آموزشی وان درخواست اطلاعات و قیمت دارم."
+    label="استعلام تور"
+  />
+</Layout>

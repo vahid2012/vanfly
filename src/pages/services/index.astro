@@ -1,0 +1,34 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import CtaSection from '../../components/CtaSection.astro';
+import { SERVICES } from '../../data/services';
+---
+
+<Layout
+  title="خدمات گردشگری وان"
+  description="خدمات گردشگری وان — تورهای روزانه، تجاری، تورلیدر، عروسی و اجاره قایق اختصاصی."
+  image="/og-default.svg"
+>
+  <PageHero
+    title="خدمات گردشگری وان"
+    subtitle="خدمات تور و گردشگری وان ترکیه"
+    image="/images/general/van-castle.svg"
+    imageAlt="جاذبه‌های گردشگری وان"
+  />
+  <Breadcrumbs items={[{ label: 'صفحه اصلی', href: '/' }, { label: 'خدمات گردشگری وان' }]} />
+
+  <section class="container-page mt-10">
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {SERVICES.map((service) => <ServiceCard service={service} />)}
+    </div>
+  </section>
+
+  <CtaSection
+    title="برای استعلام خدمات گردشگری از طریق واتساپ اقدام کنید"
+    message="سلام، برای خدمات گردشگری وان درخواست اطلاعات دارم."
+    label="استعلام خدمات"
+  />
+</Layout>

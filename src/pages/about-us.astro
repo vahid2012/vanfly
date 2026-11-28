@@ -1,0 +1,135 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CtaSection from '../components/CtaSection.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import { CONTACT } from '../data/site';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Vanfly',
+  url: 'https://vanfly.ir',
+  description: 'VanFly مرکز اطلاعات و استعلام رزرو پرواز، هتل و تور وان ترکیه است.',
+  parentOrganization: { '@type': 'Organization', name: 'Akay Travel' },
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'طبقه اول هتل تورال',
+    addressLocality: 'ارومیه',
+    addressRegion: 'آذربایجان غربی',
+    addressCountry: 'IR',
+  },
+};
+---
+
+<Layout
+  title="درباره VanFly — پلتفرم استعلام سفر به وان ترکیه"
+  description="VanFly توسط آکای تراول از ارومیه مدیریت می‌شود. مرکز اطلاعات و استعلام رزرو پرواز، هتل و تور وان ترکیه."
+  image="/og-default.svg"
+  jsonLd={jsonLd}
+>
+  <PageHero
+    title="درباره ما"
+    subtitle="VanFly و آکای تراول — همسفر شما در سفر به وان"
+    image="/images/general/van-city.svg"
+    imageAlt="شهر وان"
+  />
+  <Breadcrumbs items={[{ label: 'صفحه اصلی', href: '/' }, { label: 'درباره ما' }]} />
+
+  <section class="container-page mt-10">
+    <div class="grid gap-8 lg:grid-cols-2">
+      <div class="space-y-6">
+        <div class="card p-6 sm:p-8">
+          <h2 class="text-lg font-bold text-navy-800">VanFly چیست؟</h2>
+          <p class="mt-3 text-sm leading-7 text-navy-600">
+            VanFly یک پلتفرم اطلاعات و استعلام رزرو سفر به وان ترکیه است. هدف ما گردآوری
+            اطلاعات پرواز، هتل و تور وان در یکجا و ساده‌سازی فرایند استعلام برای مسافران
+            ایرانی است. تمام درخواست‌های رزرو از طریق واتساپ بررسی و هماهنگ می‌شود.
+          </p>
+          <p class="mt-3 text-sm leading-7 text-navy-600">
+            VanFly در فاز فعلی دارای سیستم ثبت‌نام کاربری، پایگاه داده یا درگاه پرداخت
+            آنلاین نیست. این بدان معناست که اطلاعات شخصی شما به‌صورت خودکار جمع‌آوری
+            نمی‌شود و رزروها به‌صورت دستی و با هماهنگی کامل انجام می‌شوند.
+          </p>
+        </div>
+
+        <div class="card p-6 sm:p-8">
+          <h2 class="text-lg font-bold text-navy-800">آکای تراول</h2>
+          <p class="mt-3 text-sm leading-7 text-navy-600">
+            VanFly توسط شرکت آکای تراول مدیریت می‌شود. دفتر مرکزی آکای تراول در طبقه اول
+            هتل تورال، ارومیه، استان آذربایجان غربی قرار دارد. آکای تراول در حوزه سفر به
+            وان ترکیه فعالیت می‌کند و VanFly پلتفرم آنلاین آن است.
+          </p>
+          <div class="mt-4 rounded-xl bg-navy-50 p-4 text-sm leading-6 text-navy-600">
+            <p>
+              VanFly شعبه‌ای در ترکیه ندارد. تمام هماهنگی‌ها از ارومیه انجام می‌شود و
+              صرفاً خدمات سفر به وان ترکیه را پوشش می‌دهیم.
+            </p>
+          </div>
+        </div>
+
+        <div class="card p-6 sm:p-8">
+          <h2 class="text-lg font-bold text-navy-800">خدمات VanFly</h2>
+          <p class="mt-3 text-sm leading-7 text-navy-600">
+            VanFly خدمات زیر را برای مسافران ایرانی سفر به وان ارائه می‌دهد:
+          </p>
+          <ul class="mt-3 list-disc space-y-2 pr-5 text-sm leading-7 text-navy-600">
+            <li><a href="/van-flights/" class="text-sky-700 hover:text-sky-800">استعلام پرواز وان</a> به شهرهای اصلی ترکیه و مسیرهای برگشت</li>
+            <li><a href="/hotels/" class="text-sky-700 hover:text-sky-800">استعلام هتل‌های وان</a> در دسته‌های اقتصادی تا لوکس</li>
+            <li><a href="/tours/professional-educational-tours/" class="text-sky-700 hover:text-sky-800">تورهای تخصصی و آموزشی</a> برای آرایشگران، ناخن‌کاران، میکاپ‌آرتیست‌ها و سایر حوزه‌ها</li>
+            <li><a href="/tours/nowruz-tour-van/" class="text-sky-700 hover:text-sky-800">تورهای فصلی</a> شامل نوروز، کریسمس، ژانویه و خرید</li>
+            <li><a href="/services/" class="text-sky-700 hover:text-sky-800">خدمات گردشگری وان</a> شامل تور روزانه، قایق، مترجم و تور تجاری</li>
+            <li><a href="/services/urmia-to-van-airport-taxi/" class="text-sky-700 hover:text-sky-800">ترانسفر ارومیه به فرودگاه وان</a></li>
+          </ul>
+        </div>
+
+        <div class="card p-6 sm:p-8">
+          <h2 class="text-lg font-bold text-navy-800">چرا VanFly؟</h2>
+          <ul class="mt-3 list-disc space-y-2 pr-5 text-sm leading-7 text-navy-600">
+            <li>استعلام سریع و آسان از طریق واتساپ — بدون نیاز به ثبت‌نام</li>
+            <li>اطلاعات گردآوری‌شده درباره پرواز، هتل و تور وان در یکجا</li>
+            <li>هماهنگی دستی و شخصی برای هر درخواست</li>
+            <li>پشتیبانی به زبان فارسی</li>
+            <li>مدیریت از ارومیه توسط آکای تراول</li>
+          </ul>
+          <div class="mt-5">
+            <WhatsAppButton
+              message="سلام، برای کسب اطلاعات بیشتر درباره VanFly تماس گرفتم."
+              label="تماس با ما"
+              size="lg"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <img src="/images/general/akay-office.svg" alt="دفتر آکای تراول در ارومیه" width="1200" height="800" loading="lazy" class="rounded-2xl border border-navy-100" />
+        <div class="card p-5">
+          <h3 class="font-bold text-navy-800">اطلاعات تماس</h3>
+          <ul class="mt-3 space-y-2 text-sm text-navy-600">
+            <li>واتساپ: <a href={CONTACT.whatsappUrl} target="_blank" rel="noopener noreferrer" class="num-en font-semibold text-navy-800 hover:text-sky-700">{CONTACT.whatsappNumber}</a></li>
+            <li>تلفن دفتر: <a href={CONTACT.phoneUrl} class="num-en font-semibold text-navy-800 hover:text-sky-700">{CONTACT.phoneLocal}</a></li>
+            <li>اینستاگرام: <a href={CONTACT.instagramUrl} target="_blank" rel="noopener noreferrer" class="num-en font-semibold text-navy-800 hover:text-sky-700">{CONTACT.instagramHandle}</a></li>
+            <li>نشانی: {CONTACT.address}</li>
+          </ul>
+        </div>
+        <div class="card p-5">
+          <h3 class="font-bold text-navy-800">صفحات مرتبط</h3>
+          <ul class="mt-3 space-y-2 text-sm">
+            <li><a href="/contact-us/" class="text-navy-600 hover:text-sky-700">تماس با ما</a></li>
+            <li><a href="/cooperation/" class="text-navy-600 hover:text-sky-700">همکاری با ما</a></li>
+            <li><a href="/faq/" class="text-navy-600 hover:text-sky-700">سوالات متداول</a></li>
+            <li><a href="/privacy-policy/" class="text-navy-600 hover:text-sky-700">حریم خصوصی</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaSection
+    title="آماده سفر به وان هستید؟"
+    message="سلام، از طریق VanFly می‌خواهم سفر به وان را هماهنگ کنم."
+    label="شروع استعلام"
+  />
+</Layout>

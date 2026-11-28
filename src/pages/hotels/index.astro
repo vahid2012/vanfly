@@ -1,0 +1,44 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import HotelCard from '../../components/HotelCard.astro';
+import CtaSection from '../../components/CtaSection.astro';
+import { HOTELS } from '../../data/hotels';
+---
+
+<Layout
+  title="هتل‌های وان"
+  description="معرفی ۱۰ هتل برتر وان ترکیه — استعلام قیمت اقامت به دلار از طریق واتساپ."
+  image="/og-default.svg"
+>
+  <PageHero
+    title="هتل‌های وان"
+    subtitle="معرفی هتل‌های برتر وان و استعلام قیمت اقامت"
+    image="/images/general/van-city.svg"
+    imageAlt="هتل‌های وان"
+  />
+  <Breadcrumbs items={[{ label: 'صفحه اصلی', href: '/' }, { label: 'هتل‌های وان' }]} />
+
+  <section class="container-page mt-10">
+    <div class="rounded-xl bg-navy-50 p-5 text-sm leading-7 text-navy-600">
+      <p>
+        دسته‌بندی قیمت ($ تا $$$$) نشان‌دهنده رده نسبی هتل است، نه قیمت قطعی. قیمت نهایی
+        اقامت به دلار آمریکا (USD) و به‌صورت استعلام روز از طریق واتساپ اعلام می‌شود.
+      </p>
+      <p class="mt-2 font-semibold text-navy-700">قیمت نهایی اقامت: استعلام روز به دلار آمریکا (USD)</p>
+    </div>
+  </section>
+
+  <section class="container-page mt-8">
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {HOTELS.map((hotel) => <HotelCard hotel={hotel} />)}
+    </div>
+  </section>
+
+  <CtaSection
+    title="برای استعلام قیمت هتل از طریق واتساپ اقدام کنید"
+    message="سلام، برای رزرو هتل در وان درخواست استعلام دارم."
+    label="استعلام هتل"
+  />
+</Layout>

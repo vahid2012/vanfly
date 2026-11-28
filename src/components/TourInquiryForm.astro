@@ -1,0 +1,72 @@
+---
+import { waLink } from '../data/site';
+
+export interface Props {
+  tourName: string;
+}
+
+const { tourName } = Astro.props;
+---
+
+<form
+  id="tour-inquiry-form"
+  class="card p-6 sm:p-8"
+  data-wa-base={waLink('')}
+  data-tour-name={tourName}
+>
+  <h2 class="text-xl font-bold text-navy-800">فرم استعلام تور</h2>
+  <p class="mt-1 text-sm text-navy-500">پس از پر کردن فرم، پیام شما به واتساپ ارسال می‌شود.</p>
+
+  <div class="mt-6 grid gap-4 sm:grid-cols-2">
+    <div class="sm:col-span-2">
+      <label class="mb-1.5 block text-sm font-medium text-navy-700" for="ti-tour">نام تور</label>
+      <input id="ti-tour" type="text" value={tourName} readonly class="w-full rounded-lg border border-navy-200 bg-navy-50 px-3 py-2.5 text-sm text-navy-700" />
+    </div>
+    <div>
+      <label class="mb-1.5 block text-sm font-medium text-navy-700" for="ti-date">تاریخ پیشنهادی سفر</label>
+      <input id="ti-date" type="date" class="w-full rounded-lg border border-navy-200 bg-white px-3 py-2.5 text-sm text-navy-800" />
+    </div>
+    <div>
+      <label class="mb-1.5 block text-sm font-medium text-navy-700" for="ti-travelers">تعداد مسافران</label>
+      <input id="ti-travelers" type="number" min="1" value="1" class="w-full rounded-lg border border-navy-200 bg-white px-3 py-2.5 text-sm text-navy-800" />
+    </div>
+    <div class="sm:col-span-2">
+      <label class="mb-1.5 block text-sm font-medium text-navy-700" for="ti-name">نام و نام خانوادگی</label>
+      <input id="ti-name" type="text" placeholder="نام شما" class="w-full rounded-lg border border-navy-200 bg-white px-3 py-2.5 text-sm text-navy-800" />
+    </div>
+    <div class="sm:col-span-2">
+      <label class="mb-1.5 block text-sm font-medium text-navy-700" for="ti-note">درخواست تکمیلی</label>
+      <textarea id="ti-note" rows="3" placeholder="درخواست‌های خاص خود را بنویسید" class="w-full rounded-lg border border-navy-200 bg-white px-3 py-2.5 text-sm text-navy-800"></textarea>
+    </div>
+  </div>
+
+  <button type="submit" class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#25D366] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1fb558] sm:w-auto">
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2z"/></svg>
+    ارسال درخواست به واتساپ
+  </button>
+</form>
+
+<script>
+  function initTourForm() {
+    const form = document.getElementById('tour-inquiry-form') as HTMLFormElement | null;
+    if (!form) return;
+    const base = form.dataset.waBase || '';
+    const tourName = form.dataset.tourName || '';
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = (id: string) => (document.getElementById(id) as HTMLInputElement | HTMLTextAreaElement | null)?.value || '';
+      const lines = [
+        'سلام، برای شرکت در تور وان درخواست اطلاعات و قیمت دارم.',
+        `تور: ${tourName}`,
+        `تاریخ پیشنهادی: ${val('ti-date') || '-'}`,
+        `تعداد مسافران: ${val('ti-travelers') || '-'}`,
+        `نام: ${val('ti-name') || '-'}`,
+        `درخواست تکمیلی: ${val('ti-note') || '-'}`,
+      ];
+      const url = base + encodeURIComponent(lines.join('\n'));
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+  }
+  initTourForm();
+  document.addEventListener('astro:after-swap', initTourForm);
+</script>

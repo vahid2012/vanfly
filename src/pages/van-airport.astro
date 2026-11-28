@@ -1,0 +1,158 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CtaSection from '../components/CtaSection.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import Faq from '../components/Faq.astro';
+
+const faqs = [
+  {
+    question: 'کد فرودگاه وان چیست؟',
+    answer: 'کد IATA فرودگاه وان VAN است. نام رسمی این فرودگاه «فرودگاه فریت ملن وان» است.',
+  },
+  {
+    question: 'آیا ترانسفر از فرودگاه وان به هتل در دسترس است؟',
+    answer: 'بله. برای هماهنگی ترانسفر از فرودگاه به هتل، از طریق واتساپ استعلام بگیرید. برای ترانسفر از ارومیه به فرودگاه وان، به صفحه تاکسی ارومیه به فرودگاه وان مراجعه کنید.',
+  },
+  {
+    question: 'چند ساعت قبل از پرواز باید در فرودگاه وان حاضر باشم؟',
+    answer: 'برای پروازهای خروجی، رسیدن به فرودگاه حداقل دو تا سه ساعت قبل از پرواز پیشنهاد می‌شود. زمان دقیق به شرایط روز بستگی دارد.',
+  },
+];
+---
+
+<Layout
+  title="فرودگاه وان — راهنمای فرودگاه فریت ملن وان (VAN)"
+  description="راهنمای کامل فرودگاه فریت ملن وان (VAN) — کد فرودگاه، ترانسفر، خدمات و استعلام پرواز. هماهنگی از طریق واتساپ."
+  image="/og-default.svg"
+>
+  <PageHero
+    title="فرودگاه وان"
+    subtitle="فرودگاه فریت ملن وان (VAN) — دروازه هوایی شهر وان"
+    image="/images/general/airport-terminal.svg"
+    imageAlt="فرودگاه وان"
+  />
+  <Breadcrumbs items={[{ label: 'صفحه اصلی', href: '/' }, { label: 'فرودگاه وان' }]} />
+
+  <section class="container-page mt-10">
+    <div class="grid gap-8 lg:grid-cols-3">
+      <div class="lg:col-span-2 space-y-6">
+        <div class="card p-6 sm:p-8">
+          <h2 class="text-lg font-bold text-navy-800">درباره فرودگاه وان</h2>
+          <p class="mt-3 text-sm leading-7 text-navy-600">
+            فرودگاه فریت ملن وان با کد IATA یعنی <span class="num-en font-semibold">VAN</span>،
+            اصلی‌ترین فرودگاه شهر وان است که پروازهای داخلی و بین‌المللی را پوشش می‌دهد.
+            این فرودگاه برای مسافران ایرانی که از طریق ارومیه یا سایر شهرهای ایران به وان
+            سفر می‌کنند، نقطه ورود و خروج اصلی است.
+          </p>
+          <p class="mt-3 text-sm leading-7 text-navy-600">
+            VanFly اطلاعات دقیق درباره فاصله فرودگاه تا مرکز شهر، ساعت کاری پیشخوان یا
+            امکانات داخلی فرودگاه را به‌صورت خودکار نمایش نمی‌دهد. برای اطلاع از شرایط روز،
+            از طریق واتساپ استعلام بگیرید.
+          </p>
+
+          <h2 class="mt-8 text-lg font-bold text-navy-800">کد فرودگاه وان</h2>
+          <p class="mt-3 text-sm leading-7 text-navy-600">
+            کد IATA فرودگاه وان <span class="num-en font-semibold">VAN</span> است. این کد
+            در جستجوهای پروازی و سیستم‌های رزرو استفاده می‌شود. نام رسمی فرودگاه «فرودگاه
+            فریت ملن وان» است.
+          </p>
+
+          <h2 class="mt-8 text-lg font-bold text-navy-800">ترانسفر فرودگاه وان</h2>
+          <p class="mt-3 text-sm leading-7 text-navy-600">
+            گزینه‌های ترانسفر از فرودگاه وان شامل تاکسی فرودگاه، ترانسفر اختصاصی و خودرو
+            کرایه‌ای است. برای استعلام گزینه‌های روز و هماهنگی ترانسفر، از طریق واتساپ
+            اقدام کنید.
+          </p>
+          <p class="mt-3 text-sm leading-7 text-navy-600">
+            برای مسافرانی که از ارومیه به فرودگاه وان سفر می‌کنند،
+            <a href="/services/urmia-to-van-airport-taxi/" class="text-sky-700 hover:text-sky-800">تاکسی ارومیه به فرودگاه وان</a>
+            گزینه‌ای مناسب برای هماهنگی ترانسفر است. همچنین
+            <a href="/guide/van-airport-guide/" class="text-sky-700 hover:text-sky-800">راهنمای فرودگاه وان</a>
+            اطلاعات بیشتری در این زمینه ارائه می‌دهد.
+          </p>
+
+          <h2 class="mt-8 text-lg font-bold text-navy-800">برنامه‌ریزی ورود و خروج</h2>
+          <p class="mt-3 text-sm leading-7 text-navy-600">
+            برای پروازهای خروجی از وان، رسیدن به فرودگاه حداقل دو تا سه ساعت قبل از پرواز
+            پیشنهاد می‌شود. برای پروازهای ورودی به وان، هماهنگی ترانسفر از فرودگاه به هتل
+            باید پیش از رسیدن انجام شود تا در زمان صرفه‌جویی شود.
+          </p>
+          <p class="mt-3 text-sm leading-7 text-navy-600">
+            برای استعلام پرواز از وان به شهرهای اصلی ترکیه، به
+            <a href="/van-flights/" class="text-sky-700 hover:text-sky-800">صفحه پروازهای وان</a>
+            مراجعه کنید. برای اقامت، از
+            <a href="/hotels/" class="text-sky-700 hover:text-sky-800">هتل‌های وان</a>
+            استفاده کنید.
+          </p>
+
+          <h2 class="mt-8 text-lg font-bold text-navy-800">خدمات فرودگاه</h2>
+          <ul class="mt-3 list-disc space-y-2 pr-5 text-sm leading-7 text-navy-600">
+            <li>سالن انتظار و خدمات مسافر</li>
+            <li>کافه و رستوران</li>
+            <li>دستگاه خودپرداز (ATM)</li>
+            <li>تاکسی فرودگاه و ترانسفر خصوصی</li>
+            <li>پارکینگ</li>
+          </ul>
+          <p class="mt-3 text-sm leading-7 text-navy-600">
+            VanFly وجود یا ساعات کاری دقیق هر یک از این خدمات را تضمین نمی‌کند. برای
+            اطلاع از وضعیت روز، از طریق واتساپ استعلام بگیرید.
+          </p>
+
+          <div class="mt-6 rounded-xl bg-navy-50 p-4 text-sm leading-7 text-navy-600">
+            <p>
+              برای رزرو ترانسفر فرودگاه وان یا استعلام پرواز، از طریق واتساپ با ما در
+              ارتباط باشید.
+            </p>
+          </div>
+
+          <div class="mt-6">
+            <WhatsAppButton
+              message="سلام، برای ترانسفر فرودگاه وان درخواست استعلام دارم."
+              label="استعلام ترانسفر فرودگاه"
+              size="lg"
+            />
+          </div>
+        </div>
+
+        <div>
+          <h2 class="mb-4 text-lg font-bold text-navy-800">سوالات متداول فرودگاه وان</h2>
+          <Faq items={faqs} />
+        </div>
+      </div>
+
+      <aside class="space-y-4">
+        <div class="card p-5">
+          <h3 class="font-bold text-navy-800">کد فرودگاه</h3>
+          <p class="mt-2 num-en text-2xl font-extrabold text-navy-700">VAN</p>
+          <p class="text-sm text-navy-500">فرودگاه فریت ملن وان</p>
+        </div>
+        <div class="card p-5">
+          <h3 class="font-bold text-navy-800">مسیرهای پرتقاضا</h3>
+          <ul class="mt-3 space-y-2 text-sm text-navy-600">
+            <li><a href="/flights/van-to-istanbul/" class="hover:text-sky-700">وان → استانبول</a></li>
+            <li><a href="/flights/van-to-ankara/" class="hover:text-sky-700">وان → آنکارا</a></li>
+            <li><a href="/flights/van-to-antalya/" class="hover:text-sky-700">وان → آنتالیا</a></li>
+            <li><a href="/flights/van-to-trabzon/" class="hover:text-sky-700">وان → ترابزون</a></li>
+          </ul>
+        </div>
+        <div class="card p-5">
+          <h3 class="font-bold text-navy-800">صفحات مرتبط</h3>
+          <ul class="mt-3 space-y-2 text-sm">
+            <li><a href="/van-flights/" class="text-navy-600 hover:text-sky-700">پروازهای وان</a></li>
+            <li><a href="/guide/van-airport-guide/" class="text-navy-600 hover:text-sky-700">راهنمای فرودگاه وان</a></li>
+            <li><a href="/services/urmia-to-van-airport-taxi/" class="text-navy-600 hover:text-sky-700">تاکسی ارومیه به فرودگاه وان</a></li>
+            <li><a href="/hotels/" class="text-navy-600 hover:text-sky-700">هتل‌های وان</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <CtaSection
+    title="استعلام پرواز و ترانسفر فرودگاه وان"
+    message="سلام، برای استعلام پرواز و ترانسفر فرودگاه وان تماس گرفتم."
+    label="استعلام واتساپ"
+  />
+</Layout>

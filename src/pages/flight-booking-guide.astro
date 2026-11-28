@@ -1,0 +1,110 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CtaSection from '../components/CtaSection.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import Faq from '../components/Faq.astro';
+
+const faqs = [
+  {
+    question: 'آیا رزرو پرواز در VanFly به‌صورت آنلاین و خودکار انجام می‌شود؟',
+    answer: 'خیر. VanFly در فاز فعلی دارای درگاه پرداخت آنلاین نیست. رزرو به‌صورت خودکار انجام نمی‌شود و پس از تأیید نهایی از طریق واتساپ قطعی می‌شود.',
+  },
+  {
+    question: 'چقدر طول می‌کشد تا استعلام من پاسخ داده شود؟',
+    answer: 'در ساعات کاری معمولاً در کمتر از چند دقیقه پاسخ داده می‌شود. در غیر ساعات کاری، اولین فرصت پاسخ خواهیم داد.',
+  },
+  {
+    question: 'آیا برای استعلام پرواز هزینه‌ای دریافت می‌شود؟',
+    answer: 'استعلام اولیه از طریق واتساپ رایگان است. هزینه نهایی پس از انتخاب پرواز و تأیید شما اعلام می‌شود.',
+  },
+  {
+    question: 'چه اطلاعاتی برای استعلام پرواز نیاز است؟',
+    answer: 'مسیر پرواز، تاریخ رفت و برگشت، تعداد مسافران و ترجیح شما درباره زمان پرواز. این اطلاعات در پیام آماده واتساپ گنجانده شده است.',
+  },
+];
+---
+
+<Layout
+  title="راهنمای رزرو پرواز وان — مراحل استعلام و رزرو از طریق واتساپ"
+  description="راهنمای گام‌به‌گام رزرو پرواز وان از طریق واتساپ — مراحل انتخاب مسیر، استعلام، دریافت پاسخ و تأیید رزرو."
+  image="/og-default.svg"
+>
+  <PageHero
+    title="راهنمای رزرو پرواز"
+    subtitle="مراحل ساده استعلام و رزرو پرواز وان از طریق واتساپ"
+    image="/images/general/booking-guide.svg"
+    imageAlt="راهنمای رزرو پرواز وان"
+  />
+  <Breadcrumbs items={[{ label: 'صفحه اصلی', href: '/' }, { label: 'راهنمای رزرو پرواز' }]} />
+
+  <section class="container-page mt-10">
+    <div class="mx-auto max-w-3xl space-y-8">
+      <div class="card p-6 sm:p-8">
+        <h2 class="text-lg font-bold text-navy-800">چگونه پرواز وان رزرو کنیم؟</h2>
+        <p class="mt-3 text-sm leading-7 text-navy-600">
+          رزرو پرواز وان از طریق VanFly ساده و شفاف است. VanFly یک پلتفرم استعلام است
+          و رزرو به‌صورت خودکار انجام نمی‌شود. تمام مراحل از طریق واتساپ و با هماهنگی
+          همکاران ما انجام می‌شود. در ادامه مراحل کامل را توضیح می‌دهیم.
+        </p>
+      </div>
+
+      <div class="space-y-4">
+        {[
+          { n: '۱', t: 'انتخاب مسیر پرواز', d: 'از بین مسیرهای پروازی وان، مسیر موردنظر خود را انتخاب کنید. مسیرهای موجود شامل وان به استانبول، وان به آنکارا، وان به آنتالیا، وان به ترابزون و مسیرهای برگشت است. برای دیدن همه مسیرها به صفحه پروازهای وان مراجعه کنید.' },
+          { n: '۲', t: 'کلیک روی دکمه استعلام', d: 'در صفحه مسیر مورد نظر، روی دکمه استعلام واتساپ بزنید. پیام آماده‌شده با مشخصات مسیر به واتساپ ارسال می‌شود. نیازی به تایپ دستی نیست.' },
+          { n: '۳', t: 'دریافت پاسخ', d: 'همکاران ما پروازهای موجود و قیمت روز را برایتان می‌فرستند. در ساعات کاری معمولاً در کمتر از چند دقیقه پاسخ داده می‌شود.' },
+          { n: '۴', t: 'انتخاب و تأیید', d: 'پس از دریافت گزینه‌ها، پرواز مورد نظر خود را انتخاب کنید. همکاران ما جزئیات نهایی را تأیید می‌کنند.' },
+          { n: '۵', t: 'تأیید نهایی و رزرو', d: 'پس از تأیید نهایی از طریق واتساپ، رزرو قطعی می‌شود. مراحل پرداخت پس از هماهنگی نهایی اعلام می‌شود.' },
+        ].map((step) => (
+          <div class="flex items-start gap-4 rounded-2xl border border-navy-100 bg-white p-5">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-navy-700 text-base font-bold text-white">{step.n}</span>
+            <div>
+              <h3 class="font-bold text-navy-800">{step.t}</h3>
+              <p class="mt-1 text-sm leading-6 text-navy-500">{step.d}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="card p-6 sm:p-8">
+        <h2 class="text-lg font-bold text-navy-800">نکات مهم رزرو پرواز</h2>
+        <ul class="mt-3 list-disc space-y-2 pr-5 text-sm leading-7 text-navy-600">
+          <li>VanFly در فاز فعلی دارای درگاه پرداخت آنلاین نیست. رزرو به‌صورت خودکار انجام نمی‌شود.</li>
+          <li>قیمت پرواز به تاریخ، فصل و موجودی بستگی دارد و ثابت نیست.</li>
+          <li>برای گروه‌های بزرگ و تورهای تخصصی، شرایط ویژه‌ای در نظر گرفته می‌شود.</li>
+          <li>برای پروازهای تعطیلات مانند نوروز و کریسمس، تقاضا بالاست و پیش‌خرید پیشنهاد می‌شود.</li>
+          <li>برای انتخاب بهترین زمان سفر، به <a href="/guide/best-time-to-visit-van/" class="text-sky-700 hover:text-sky-800">راهنمای بهترین زمان سفر به وان</a> مراجعه کنید.</li>
+        </ul>
+      </div>
+
+      <div class="rounded-2xl bg-navy-50 p-6 text-sm leading-7 text-navy-600">
+        <p>
+          توجه: VanFly در فاز فعلی دارای درگاه پرداخت آنلاین نیست. رزرو به‌صورت خودکار
+          انجام نمی‌شود و پس از تأیید نهایی از طریق واتساپ قطعی می‌شود.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="mb-4 text-lg font-bold text-navy-800">سوالات متداول رزرو پرواز</h2>
+        <Faq items={faqs} />
+      </div>
+
+      <div class="flex flex-col items-center gap-4">
+        <WhatsAppButton
+          message="سلام، برای رزرو پرواز وان درخواست اطلاعات دارم."
+          label="شروع استعلام پرواز"
+          size="lg"
+        />
+        <a href="/van-flights/" class="text-sm font-semibold text-sky-700 hover:text-sky-800">مشاهده مسیرهای پروازی ←</a>
+      </div>
+    </div>
+  </section>
+
+  <CtaSection
+    title="آماده استعلام پرواز هستید؟"
+    message="سلام، برای رزرو پرواز وان درخواست اطلاعات دارم."
+    label="استعلام پرواز"
+  />
+</Layout>
