@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 800 560" role="img" aria-label="آنکارا">
+<rect width="800" height="560" fill="#0c1b30"/>
+
+<rect width="800" height="560" fill="#112642"/>
+<rect width="800" height="308" fill="url(#sky2)"/>
+<rect x="3" y="336" width="82.88888888888889" height="224" fill="#163357"/><rect x="91.88888888888889" y="269.3601247375941" width="82.88888888888889" height="290.6398752624059" fill="#1f4474"/><rect x="180.77777777777777" y="353.17236205620304" width="82.88888888888889" height="206.82763794379696" fill="#163357"/><rect x="269.66666666666663" y="398.2147466524236" width="82.88888888888889" height="161.78525334757634" fill="#1f4474"/><rect x="358.55555555555554" y="302.79558280348556" width="82.88888888888889" height="257.20441719651444" fill="#163357"/><rect x="447.44444444444446" y="282.3416660317015" width="82.88888888888889" height="277.6583339682985" fill="#1f4474"/><rect x="536.3333333333333" y="383.03157900628605" width="82.88888888888889" height="176.96842099371395" fill="#163357"/><rect x="625.2222222222222" y="377.53881394232866" width="82.88888888888889" height="182.46118605767134" fill="#1f4474"/><rect x="714.1111111111111" y="278.2643260416435" width="82.88888888888889" height="281.7356739583565" fill="#163357"/>
+<rect x="0" y="308" width="800" height="252" fill="#0c1b30"/>
+<circle cx="120" cy="100.8" r="56" fill="#f59e0b" opacity="0.7"/>
+<defs><linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b5a93"/><stop offset="1" stop-color="#4a7ab8"/></linearGradient></defs>
+<rect x="0" y="476" width="800" height="84" fill="url(#fade)"/>
+<text x="776" y="504" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="800" fill="#ffffff">آنکارا</text>
+<text x="776" y="532" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="500" fill="#bae6fd">ESB</text>
+<defs>
+<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1b30" stop-opacity="0"/><stop offset="1" stop-color="#0c1b30" stop-opacity="0.9"/></linearGradient>
+</defs>
+</svg>

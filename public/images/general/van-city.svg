@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="شهر وان">
+<rect width="1200" height="800" fill="#0c1b30"/>
+
+<rect width="1200" height="800" fill="#112642"/>
+<rect width="1200" height="440.00000000000006" fill="url(#sky2)"/>
+<rect x="3" y="480.00000000000006" width="127.33333333333334" height="320" fill="#163357"/><rect x="136.33333333333334" y="384.8001781965631" width="127.33333333333334" height="415.199821803437" fill="#1f4474"/><rect x="269.6666666666667" y="504.53194579457585" width="127.33333333333334" height="295.4680542054242" fill="#163357"/><rect x="403" y="568.8782095034624" width="127.33333333333334" height="231.12179049653764" fill="#1f4474"/><rect x="536.3333333333334" y="432.5651182906937" width="127.33333333333334" height="367.43488170930635" fill="#163357"/><rect x="669.6666666666667" y="403.345237188145" width="127.33333333333334" height="396.65476281185505" fill="#1f4474"/><rect x="803" y="547.1879700089801" width="127.33333333333334" height="252.81202999101993" fill="#163357"/><rect x="936.3333333333334" y="539.3411627747553" width="127.33333333333334" height="260.6588372252448" fill="#1f4474"/><rect x="1069.6666666666667" y="397.5204657737765" width="127.33333333333334" height="402.47953422622356" fill="#163357"/>
+<rect x="0" y="440.00000000000006" width="1200" height="360" fill="#0c1b30"/>
+<circle cx="180" cy="144" r="80" fill="#f59e0b" opacity="0.7"/>
+<defs><linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b5a93"/><stop offset="1" stop-color="#4a7ab8"/></linearGradient></defs>
+<rect x="0" y="716" width="1200" height="84" fill="url(#fade)"/>
+<text x="1176" y="744" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="34" font-weight="800" fill="#ffffff">شهر وان</text>
+<text x="1176" y="772" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="500" fill="#bae6fd">وانفلای</text>
+<defs>
+<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1b30" stop-opacity="0"/><stop offset="1" stop-color="#0c1b30" stop-opacity="0.9"/></linearGradient>
+</defs>
+</svg>

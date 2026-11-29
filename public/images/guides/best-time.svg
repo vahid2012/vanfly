@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 800 560" role="img" aria-label="بهترین زمان">
+<rect width="800" height="560" fill="#0c1b30"/>
+
+<rect width="800" height="560" fill="#1f4474"/>
+<rect width="800" height="347.2" fill="url(#sky)"/>
+<path d="M0 336 L240 280 L400 324.79999999999995 L560 268.8 L800 336 L800 347.2 L0 347.2 Z" fill="#163357" opacity="0.6"/>
+<path d="M0 347.2 L800 347.2 L800 560 L0 560 Z" fill="#0c1b30"/>
+<path d="M0 380.8 q200 12 400 0 t400 0" stroke="#38bdf8" stroke-width="2" fill="none" opacity="0.5"/>
+<circle cx="640" cy="112" r="67.2" fill="#fbbf24" opacity="0.85"/>
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#bae6fd"/></linearGradient></defs>
+<rect x="0" y="476" width="800" height="84" fill="url(#fade)"/>
+<text x="776" y="504" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="800" fill="#ffffff">بهترین زمان</text>
+<text x="776" y="532" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="500" fill="#bae6fd">سفر به وان</text>
+<defs>
+<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1b30" stop-opacity="0"/><stop offset="1" stop-color="#0c1b30" stop-opacity="0.9"/></linearGradient>
+</defs>
+</svg>

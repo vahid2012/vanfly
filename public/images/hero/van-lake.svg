@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="دریاچه وان">
+<rect width="1600" height="900" fill="#0c1b30"/>
+
+<rect width="1600" height="900" fill="#0c1b30"/>
+<rect width="1600" height="540" fill="url(#hsky)"/>
+<path d="M0 540 L480 430 L800 490 L1120 380 L1600 500 L1600 540 L0 540 Z" fill="#163357" opacity="0.7"/>
+<rect x="0" y="540" width="1600" height="360" fill="#0c1b30"/>
+<path d="M0 620 q400 18 800 0 t800 0" stroke="#38bdf8" stroke-width="3" fill="none" opacity="0.5"/>
+<circle cx="1280" cy="180" r="110" fill="#fbbf24" opacity="0.85"/>
+<defs><linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#bae6fd"/></linearGradient></defs>
+<rect x="0" y="816" width="1600" height="84" fill="url(#fade)"/>
+<text x="1576" y="844" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="34" font-weight="800" fill="#ffffff">دریاچه وان</text>
+<text x="1576" y="872" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="500" fill="#bae6fd">وانفلای — سفر به وان ترکیه</text>
+<defs>
+<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1b30" stop-opacity="0"/><stop offset="1" stop-color="#0c1b30" stop-opacity="0.9"/></linearGradient>
+</defs>
+</svg>

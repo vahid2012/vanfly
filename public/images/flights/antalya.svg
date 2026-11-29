@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 800 560" role="img" aria-label="آنتالیا">
+<rect width="800" height="560" fill="#0c1b30"/>
+
+<rect width="800" height="560" fill="#0369a1"/>
+<rect width="800" height="280" fill="url(#bsky)"/>
+<rect x="0" y="280" width="800" height="280" fill="url(#sea)"/>
+<path d="M0 436.8 q200 14 400 0 t400 0" stroke="#7dd3fc" stroke-width="2" fill="none" opacity="0.6"/>
+<circle cx="624" cy="112" r="78.4" fill="#fde68a"/>
+<defs><linearGradient id="bsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#38bdf8"/></linearGradient><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0ea5e9"/><stop offset="1" stop-color="#0369a1"/></linearGradient></defs>
+<rect x="0" y="476" width="800" height="84" fill="url(#fade)"/>
+<text x="776" y="504" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="800" fill="#ffffff">آنتالیا</text>
+<text x="776" y="532" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="500" fill="#bae6fd">AYT</text>
+<defs>
+<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1b30" stop-opacity="0"/><stop offset="1" stop-color="#0c1b30" stop-opacity="0.9"/></linearGradient>
+</defs>
+</svg>

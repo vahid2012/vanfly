@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 800 560" role="img" aria-label="تور کریسمس">
+<rect width="800" height="560" fill="#0c1b30"/>
+
+<rect width="800" height="560" fill="#163357"/>
+<rect width="800" height="560" fill="url(#tg)"/>
+<path d="M80 448 L240 252 L400 364 L560 224 L720 392 L720 560 L80 560 Z" fill="#0c1b30" opacity="0.7"/>
+<circle cx="600" cy="140" r="56" fill="#f59e0b" opacity="0.8"/>
+<defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b5a93"/><stop offset="1" stop-color="#1f4474"/></linearGradient></defs>
+<rect x="0" y="476" width="800" height="84" fill="url(#fade)"/>
+<text x="776" y="504" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="800" fill="#ffffff">تور کریسمس</text>
+<text x="776" y="532" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="500" fill="#bae6fd">وان</text>
+<defs>
+<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1b30" stop-opacity="0"/><stop offset="1" stop-color="#0c1b30" stop-opacity="0.9"/></linearGradient>
+</defs>
+</svg>

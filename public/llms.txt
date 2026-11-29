@@ -1,0 +1,57 @@
+# VanFly — پلتفرم اطلاعات و استعلام سفر به وان ترکیه
+
+> VanFly (vanfly.ir) is a Persian-language travel information and inquiry platform operated by Akay Travel (آکای تراول) from Urmia, Iran. It helps Iranian travelers plan trips to Van, Turkey by coordinating flight, hotel, tour, and transport inquiries via WhatsApp. VanFly does not operate a taxi fleet, own hotels, or sell tickets directly. All bookings are confirmed manually through WhatsApp.
+
+## درباره VanFly
+
+VanFly یک پلتفرم اطلاعات و استعلام سفر به وان ترکیه است که توسط شرکت آکای تراول از ارومیه، ایران مدیریت می‌شود. VanFly شعبه‌ای در ترکیه ندارد. تمام هماهنگی‌ها از ارومیه انجام می‌شود.
+
+- دامنه رسمی: https://vanfly.ir
+- اپراتور: آکای تراول (Akay Travel)
+- دفتر مرکزی: استان آذربایجان غربی، ارومیه، طبقه اول هتل تورال
+- واتساپ: 09143403431 (https://wa.me/989143403431)
+- تلفن دفتر: 04433465524
+- اینستاگرام: @akay.iran.travel
+
+## دسته‌بندی خدمات
+
+### پرواز
+- صفحه اصلی پروازها: https://vanfly.ir/van-flights/
+- پرواز وان به استانبول: https://vanfly.ir/flights/van-to-istanbul/
+- پرواز وان به آنکارا: https://vanfly.ir/flights/van-to-ankara/
+- پرواز وان به آنتالیا: https://vanfly.ir/flights/van-to-antalya/
+- پرواز وان به ترابزون: https://vanfly.ir/flights/van-to-trabzon/
+- راهنمای رزرو پرواز: https://vanfly.ir/flight-booking-guide/
+- فرودگاه وان: https://vanfly.ir/van-airport/
+
+### هتل
+- همه هتل‌ها: https://vanfly.ir/hotels/
+- هتل‌های وان شامل: Elite World Van، Royal Berk، Tamara، DoubleTree Hilton، Ramada، Roccia Downtown، Elite World Nest، Karaca، Haldi، Conforium
+
+### تورهای فصلی
+- تور نوروز: https://vanfly.ir/tours/nowruz-tour-van/
+- تور کریسمس: https://vanfly.ir/tours/christmas-tour-van/
+- تور ژانویه: https://vanfly.ir/tours/january-tour-van/
+- تور خرید: https://vanfly.ir/tours/van-shopping-tour/
+
+### تورهای تخصصی و آموزشی
+- صفحه اصلی تورهای آموزشی: https://vanfly.ir/tours/professional-educational-tours/
+- تور آموزشی آرایشگران، ناخن‌کاران، میکاپ‌آرتیست‌ها، پوست و زیبایی، آرایشگران مردانه، مد و پوشاک، کارگاه‌های تجاری
+
+### خدمات گردشگری
+- همه خدمات: https://vanfly.ir/services/
+- تور روزانه وان، تور تجاری، تورلیدر و مترجم، خدمات عروسی، قایق اختصاصی
+- تاکسی ارومیه به فرودگاه وان: https://vanfly.ir/services/urmia-to-van-airport-taxi/
+
+### راهنمای سفر
+- سفر زمینی ارومیه به وان: https://vanfly.ir/guide/urmia-to-van-by-road/
+- راهنمای فرودگاه وان: https://vanfly.ir/guide/van-airport-guide/
+- بهترین زمان سفر به وان: https://vanfly.ir/guide/best-time-to-visit-van/
+
+## نکات مهم
+
+- VanFly قیمت ثابت، برنامه پروازی، یا موجودی هتل را به‌صورت خودکار نمایش نمی‌دهد.
+- تمام استعلام‌ها از طریق واتساپ انجام می‌شود.
+- VanFly درگاه پرداخت آنلاین ندارد.
+- استعلام اولیه رایگان است.
+- تصویر هواپیمای صفحه اصلی صرفاً جنبه تزئینی دارد و VanFly نماینده رسمی هیچ ایرلاین نیست.

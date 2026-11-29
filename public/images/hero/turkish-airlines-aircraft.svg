@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <!-- Sky gradient background -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a3a5c"/>
+      <stop offset="40%" stop-color="#2c5f8a"/>
+      <stop offset="70%" stop-color="#4a8bc2"/>
+      <stop offset="100%" stop-color="#7eb5dc"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3a4a5a"/>
+      <stop offset="100%" stop-color="#1a2530"/>
+    </linearGradient>
+    <linearGradient id="fuselage" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5f5f5"/>
+      <stop offset="50%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#d8d8d8"/>
+    </linearGradient>
+    <linearGradient id="wing" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8e8e8"/>
+      <stop offset="100%" stop-color="#b8b8b8"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.2" cy="0.15" r="0.5">
+      <stop offset="0%" stop-color="#fff8e7" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#fff8e7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="1600" height="700" fill="url(#sky)"/>
+  <!-- Sun glow -->
+  <rect width="1600" height="700" fill="url(#sun)"/>
+  <!-- Ground/runway -->
+  <rect y="700" width="1600" height="200" fill="url(#ground)"/>
+  <!-- Runway center lines -->
+  <rect y="710" x="100" width="60" height="6" fill="#cccccc" opacity="0.5"/>
+  <rect y="710" x="260" width="60" height="6" fill="#cccccc" opacity="0.5"/>
+  <rect y="710" x="420" width="60" height="6" fill="#cccccc" opacity="0.5"/>
+  <rect y="710" x="580" width="60" height="6" fill="#cccccc" opacity="0.5"/>
+  <rect y="710" x="740" width="60" height="6" fill="#cccccc" opacity="0.5"/>
+  <rect y="710" x="900" width="60" height="6" fill="#cccccc" opacity="0.5"/>
+  <rect y="710" x="1060" width="60" height="6" fill="#cccccc" opacity="0.5"/>
+  <rect y="710" x="1220" width="60" height="6" fill="#cccccc" opacity="0.5"/>
+  <rect y="710" x="1380" width="60" height="6" fill="#cccccc" opacity="0.5"/>
+
+  <!-- Distant mountains -->
+  <path d="M0,700 L100,620 L200,660 L350,590 L500,640 L650,600 L800,650 L950,610 L1100,640 L1250,600 L1400,630 L1600,610 L1600,700 Z" fill="#2a3a4a" opacity="0.6"/>
+  <path d="M0,700 L80,660 L180,680 L300,640 L450,670 L580,650 L720,680 L860,655 L1000,675 L1150,650 L1300,670 L1450,655 L1600,670 L1600,700 Z" fill="#1a2a3a" opacity="0.5"/>
+
+  <!-- Aircraft: angled approach view, nose-left, tail-right -->
+  <!-- Tail fin (red - Turkish Airlines style) -->
+  <path d="M1080,380 L1120,250 L1135,250 L1155,380 Z" fill="#c8102e"/>
+  <path d="M1090,370 L1118,280 L1128,280 L1140,370 Z" fill="#ffffff"/>
+  <!-- Tail horizontal stabilizer -->
+  <path d="M1060,380 L1180,380 L1170,395 L1070,395 Z" fill="url(#fuselage)"/>
+
+  <!-- Fuselage -->
+  <path d="M380,400 C500,395 900,388 1100,392 L1130,410 C900,415 500,418 380,415 Z" fill="url(#fuselage)"/>
+
+  <!-- Turkish Airlines red belly stripe -->
+  <path d="M400,408 C600,406 900,402 1100,406 L1120,412 C900,416 600,418 400,415 Z" fill="#c8102e"/>
+
+  <!-- Cockpit windows -->
+  <path d="M380,398 L360,395 L355,402 L375,405 Z" fill="#2a3a4a"/>
+  <rect x="365" y="396" width="10" height="5" rx="2" fill="#4a6a8a"/>
+
+  <!-- Passenger windows -->
+  <g fill="#2a4a6a" opacity="0.7">
+    <rect x="440" y="400" width="6" height="4" rx="1"/>
+    <rect x="470" y="399" width="6" height="4" rx="1"/>
+    <rect x="500" y="399" width="6" height="4" rx="1"/>
+    <rect x="530" y="398" width="6" height="4" rx="1"/>
+    <rect x="560" y="398" width="6" height="4" rx="1"/>
+    <rect x="590" y="397" width="6" height="4" rx="1"/>
+    <rect x="620" y="397" width="6" height="4" rx="1"/>
+    <rect x="650" y="396" width="6" height="4" rx="1"/>
+    <rect x="680" y="396" width="6" height="4" rx="1"/>
+    <rect x="710" y="395" width="6" height="4" rx="1"/>
+    <rect x="740" y="395" width="6" height="4" rx="1"/>
+    <rect x="770" y="394" width="6" height="4" rx="1"/>
+    <rect x="800" y="394" width="6" height="4" rx="1"/>
+    <rect x="830" y="393" width="6" height="4" rx="1"/>
+    <rect x="860" y="393" width="6" height="4" rx="1"/>
+    <rect x="890" y="392" width="6" height="4" rx="1"/>
+    <rect x="920" y="392" width="6" height="4" rx="1"/>
+    <rect x="950" y="391" width="6" height="4" rx="1"/>
+    <rect x="980" y="391" width="6" height="4" rx="1"/>
+    <rect x="1010" y="391" width="6" height="4" rx="1"/>
+    <rect x="1040" y="390" width="6" height="4" rx="1"/>
+  </g>
+
+  <!-- Main wing (far side) -->
+  <path d="M650,410 C680,460 750,540 820,580 C830,575 825,560 810,545 C750,500 690,440 660,408 Z" fill="url(#wing)" opacity="0.85"/>
+  <!-- Main wing (near side) -->
+  <path d="M620,408 C650,470 700,560 760,610 C770,605 768,590 755,575 C700,530 650,450 630,408 Z" fill="url(#wing)"/>
+
+  <!-- Engine nacelles -->
+  <ellipse cx="730" cy="560" rx="28" ry="14" fill="#c8c8c8"/>
+  <ellipse cx="730" cy="560" rx="22" ry="10" fill="#4a4a4a"/>
+  <ellipse cx="790" cy="585" rx="25" ry="12" fill="#c8c8c8"/>
+  <ellipse cx="790" cy="585" rx="19" ry="8" fill="#4a4a4a"/>
+
+  <!-- Winglet on main wing -->
+  <path d="M760,610 L768,630 L775,625 L772,608 Z" fill="#c8102e" opacity="0.8"/>
+
+  <!-- Nose cone detail -->
+  <path d="M380,400 C370,398 365,402 368,408 C372,410 378,412 385,412 Z" fill="#e0e0e0"/>
+
+  <!-- Subtle clouds -->
+  <ellipse cx="200" cy="200" rx="120" ry="20" fill="#ffffff" opacity="0.08"/>
+  <ellipse cx="1400" cy="150" rx="100" ry="15" fill="#ffffff" opacity="0.06"/>
+  <ellipse cx="900" cy="120" rx="80" ry="12" fill="#ffffff" opacity="0.05"/>
+
+  <!-- Airport terminal silhouette far right -->
+  <rect x="1380" y="640" width="200" height="60" fill="#1a2530" opacity="0.5"/>
+  <rect x="1400" y="620" width="160" height="20" fill="#1a2530" opacity="0.4"/>
+  <rect x="1420" y="600" width="120" height="20" fill="#1a2530" opacity="0.3"/>
+</svg>

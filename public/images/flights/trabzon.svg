@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 800 560" role="img" aria-label="ترابزون">
+<rect width="800" height="560" fill="#0c1b30"/>
+
+<rect width="800" height="560" fill="#0c1b30"/>
+<rect width="800" height="308" fill="url(#fsky)"/>
+<path d="M10 308 L30 95.19999999999999 L50 308 Z" fill="#163357"/><path d="M76.66666666666667 308 L96.66666666666667 115.79445669710734 L116.66666666666667 308 Z" fill="#1f4474"/><path d="M143.33333333333334 308 L163.33333333333334 158.643378277312 L183.33333333333334 308 Z" fill="#163357"/><path d="M210 308 L230 184.35166384769997 L250 308 Z" fill="#1f4474"/><path d="M276.6666666666667 308 L296.6666666666667 169.28323421468983 L316.6666666666667 308 Z" fill="#163357"/><path d="M343.33333333333337 308 L363.33333333333337 127.29193409124747 L383.33333333333337 308 Z" fill="#1f4474"/><path d="M410 308 L430 96.98437115806362 L450 308 Z" fill="#163357"/><path d="M476.6666666666667 308 L496.6666666666667 106.22517900541996 L516.6666666666667 308 Z" fill="#1f4474"/><path d="M543.3333333333334 308 L563.3333333333334 146.51840151462588 L583.3333333333334 308 Z" fill="#163357"/><path d="M610 308 L630 180.8186357324335 L650 308 Z" fill="#1f4474"/><path d="M676.6666666666667 308 L696.6666666666667 177.59040450262506 L716.6666666666667 308 Z" fill="#163357"/><path d="M743.3333333333334 308 L763.3333333333334 139.80172873013532 L783.3333333333334 308 Z" fill="#1f4474"/>
+<rect x="0" y="308" width="800" height="252" fill="#0c1b30"/>
+<defs><linearGradient id="fsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bae6fd"/><stop offset="1" stop-color="#7dd3fc"/></linearGradient></defs>
+<rect x="0" y="476" width="800" height="84" fill="url(#fade)"/>
+<text x="776" y="504" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="800" fill="#ffffff">ترابزون</text>
+<text x="776" y="532" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="500" fill="#bae6fd">TZX</text>
+<defs>
+<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1b30" stop-opacity="0"/><stop offset="1" stop-color="#0c1b30" stop-opacity="0.9"/></linearGradient>
+</defs>
+</svg>
