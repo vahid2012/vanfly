@@ -5,6 +5,9 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import CtaSection from '../components/CtaSection.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import { CONTACT } from '../data/site';
+import { resolveBrandedPhoto } from '../utils/brandedPhoto';
+
+const officePhoto = resolveBrandedPhoto('/images/general/akay-office.svg', 'فضای کار اداری نمونه؛ تصویر دفتر آکای تراول نیست');
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -104,7 +107,7 @@ const jsonLd = {
       </div>
 
       <div class="space-y-4">
-        <img src="/images/general/akay-office.svg" alt="دفتر آکای تراول در ارومیه" width="1200" height="800" loading="lazy" class="rounded-2xl border border-navy-100" />
+        <div class="relative overflow-hidden rounded-2xl border border-navy-100"><img src={officePhoto.src} alt={officePhoto.alt} width="1200" height="800" loading="lazy" class="aspect-[3/2] w-full object-cover" /><span class="absolute bottom-3 left-3 rounded-md bg-navy-950/75 px-2 py-1 text-[10px] font-semibold text-white" dir="ltr">vanfly.ir · WhatsApp: 09143403431</span><a class="absolute bottom-3 right-3 rounded-md bg-navy-950/75 px-2 py-1 text-[10px] text-white underline" href={officePhoto.creditUrl} target="_blank" rel="noopener noreferrer">{officePhoto.credit}</a></div>
         <div class="card p-5">
           <h3 class="font-bold text-navy-800">اطلاعات تماس</h3>
           <ul class="mt-3 space-y-2 text-sm text-navy-600">
