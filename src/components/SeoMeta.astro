@@ -20,9 +20,20 @@ const {
 const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} — پرواز، هتل و تور وان`;
 const canonicalURL = new URL(Astro.url.pathname, SITE.url);
 const ogImage = new URL(image, SITE.url).href;
+const webPageLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': `${canonicalURL.href}#webpage`,
+  url: canonicalURL.href,
+  name: fullTitle,
+  description,
+  inLanguage: 'fa-IR',
+  isPartOf: { '@id': `${SITE.url}/#website` },
+};
+const structuredData = [webPageLd, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])];
+const safeStructuredData = JSON.stringify(structuredData).replace(/</g, '\\u003c');
 ---
 
-<meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="canonical" href={canonicalURL} />
@@ -30,7 +41,8 @@ const ogImage = new URL(image, SITE.url).href;
 
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
-{noindex && <meta name="robots" content="noindex, nofollow" />}
+<meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
+<meta name="googlebot" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
 
 <meta property="og:type" content="website" />
 <meta property="og:locale" content={SITE.locale} />
@@ -39,17 +51,11 @@ const ogImage = new URL(image, SITE.url).href;
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:image" content={ogImage} />
+<meta property="og:image:alt" content={`تصویر معرفی ${SITE.name}`} />
 
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={fullTitle} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImage} />
 
-{
-  jsonLd && (
-    <script
-      type="application/ld+json"
-      set:html={JSON.stringify(jsonLd)}
-    />
-  )
-}
+<script type="application/ld+json" set:html={safeStructuredData} />
