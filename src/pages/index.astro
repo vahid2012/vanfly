@@ -6,7 +6,7 @@ import { SEASONAL_TOURS, EDUCATIONAL_TOURS } from '../data/tours';
 import { SERVICES } from '../data/services';
 import { GUIDES } from '../data/guides';
 import { FAQ } from '../data/faq';
-import { CONTACT, SITE, waLink } from '../data/site';
+import { CONTACT } from '../data/site';
 import FlightCard from '../components/FlightCard.astro';
 import HotelCard from '../components/HotelCard.astro';
 import TourCard from '../components/TourCard.astro';
@@ -24,15 +24,6 @@ const popularServices = SERVICES.slice(0, 3);
 const homeFaq = FAQ.slice(0, 6);
 
 const jsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    '@id': `${SITE.url}/#website`,
-    name: SITE.name,
-    url: SITE.url,
-    description: SITE.description,
-    inLanguage: 'fa-IR',
-  },
   {
     '@context': 'https://schema.org',
     '@type': 'Organization',
