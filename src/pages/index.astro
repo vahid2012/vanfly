@@ -27,6 +27,7 @@ const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
+    '@id': `${SITE.url}/#website`,
     name: SITE.name,
     url: SITE.url,
     description: SITE.description,
@@ -35,12 +36,12 @@ const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': `${SITE.url}/#organization`,
     name: SITE.legalName,
     alternateName: SITE.name,
     url: SITE.url,
     description: SITE.description,
     inLanguage: 'fa-IR',
-    founder: 'Akay Travel',
     foundingLocation: {
       '@type': 'Place',
       name: 'ارومیه، ایران',
@@ -61,7 +62,7 @@ const jsonLd = [
 ---
 
 <Layout
-  title="VanFly — پرواز، هتل و تور وان ترکیه"
+  title="سفر به وان ترکیه | پرواز، هتل و تور"
   description="VanFly مرکز اطلاعات و استعلام رزرو پرواز، هتل و تور وان ترکیه است. رزرو و استعلام از طریق واتساپ."
   image="/og-default.svg"
   jsonLd={jsonLd}

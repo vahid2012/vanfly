@@ -24,6 +24,7 @@ const breadcrumbLd = {
   '@type': 'BreadcrumbList',
   itemListElement: itemListElements,
 };
+const safeBreadcrumbLd = JSON.stringify(breadcrumbLd).replace(/</g, '\\u003c');
 ---
 
 <nav aria-label="مسیر صفحه" class="container-page pt-4">
@@ -51,4 +52,4 @@ const breadcrumbLd = {
   </ol>
 </nav>
 
-<script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
+<script type="application/ld+json" set:html={safeBreadcrumbLd} />
