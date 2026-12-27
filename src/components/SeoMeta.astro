@@ -20,6 +20,15 @@ const {
 const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} — پرواز، هتل و تور وان`;
 const canonicalURL = new URL(Astro.url.pathname, SITE.url);
 const ogImage = new URL(image, SITE.url).href;
+const webSiteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE.url}/#website`,
+  name: SITE.name,
+  url: SITE.url,
+  description: SITE.description,
+  inLanguage: 'fa-IR',
+};
 const webPageLd = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
@@ -30,7 +39,7 @@ const webPageLd = {
   inLanguage: 'fa-IR',
   isPartOf: { '@id': `${SITE.url}/#website` },
 };
-const structuredData = [webPageLd, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])];
+const structuredData = [webSiteLd, webPageLd, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])];
 const safeStructuredData = JSON.stringify(structuredData).replace(/</g, '\\u003c');
 ---
 
