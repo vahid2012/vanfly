@@ -26,24 +26,19 @@ const photos: Record<string, BrandedPhoto> = {
   office: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Office_Inside.jpg/960px-Office_Inside.jpg', alt: 'نمونه فضای اداری؛ تصویر دفتر آکای تراول نیست', credit: 'Octaneoc · CC BY-SA 4.0', creditUrl: 'https://commons.wikimedia.org/wiki/File:Office_Inside.jpg', note: 'تصویر نمونه است و دفتر واقعی آکای تراول را نشان نمی‌دهد.' },
 };
 
-const hotelKeys: Record<string, string> = {
-  'elite-world-van.svg': 'hotelExterior',
-  'royal-berk-van.svg': 'hotelLobby',
-  'tamara-van.svg': 'hotelRoom',
-  'doubletree-hilton-van.svg': 'hotelExterior',
-  'ramada-van.svg': 'hotelLobby',
-  'roccia-downtown-van.svg': 'hotelRoom',
-  'elite-world-nest-van.svg': 'hotelExterior',
-  'karaca-van.svg': 'hotelLobby',
-  'haldi-van.svg': 'hotelRoom',
-  'conforium-van.svg': 'hotelExterior',
-};
-
 export function resolveBrandedPhoto(originalSrc: string, originalAlt: string): BrandedPhoto {
   const path = originalSrc.toLowerCase();
+  if (path.includes('/hotels/')) {
+    return {
+      src: originalSrc,
+      alt: originalAlt,
+      credit: 'تصویر جایگزین فعلی صفحه',
+      creditUrl: originalSrc,
+      note: 'این تصویر عکس واقعی هتل نیست؛ تا دریافت مجوز عکس اختصاصی، جایگزین موقت باقی می‌ماند.',
+    };
+  }
   let key = 'lake';
-  if (path.includes('/hotels/')) key = hotelKeys[originalSrc.split('/').pop() ?? ''] ?? 'hotelExterior';
-  else if (path.includes('/flights/')) {
+  if (path.includes('/flights/')) {
     if (path.includes('istanbul')) key = 'istanbul';
     else if (path.includes('ankara')) key = 'ankara';
     else if (path.includes('antalya')) key = 'antalya';
