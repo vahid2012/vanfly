@@ -23,6 +23,7 @@ const photos: Record<string, BrandedPhoto> = {
   wedding: { src: commons('Vietnamese wedding reception.jpg'), alt: 'نمونه‌ای از مراسم پذیرایی عروسی؛ تصویر مراسم در وان نیست', credit: 'Dragfyre · CC BY-SA 3.0', creditUrl: 'https://commons.wikimedia.org/wiki/File:Vietnamese_wedding_reception.jpg', note: 'تصویر نمونه است و مراسم واقعی در وان را نشان نمی‌دهد.' },
   cityVan: { src: commons('Van City, Turkey overview 2011.jpg'), alt: 'نمایی عمومی از شهر وان در ترکیه', credit: 'Myararat83 · CC BY-SA 3.0', creditUrl: 'https://commons.wikimedia.org/wiki/File:Van_City,_Turkey_overview_2011.jpg' },
   workshop: { src: commons('Conference classroom.jpg'), alt: 'فضای یک کلاس و نشست آموزشی', credit: 'ADunwoody07 · CC BY-SA 4.0', creditUrl: 'https://commons.wikimedia.org/wiki/File:Conference_classroom.jpg', note: 'تصویر نمونه از فضای آموزشی است.' },
+  office: { src: commons('Office Inside.jpg'), alt: 'نمونه فضای اداری؛ تصویر دفتر آکای تراول نیست', credit: 'Octaneoc · CC BY-SA 4.0', creditUrl: 'https://commons.wikimedia.org/wiki/File:Office_Inside.jpg', note: 'تصویر نمونه است و دفتر واقعی آکای تراول را نشان نمی‌دهد.' },
 };
 
 const hotelKeys: Record<string, string> = {
@@ -64,8 +65,10 @@ export function resolveBrandedPhoto(originalSrc: string, originalAlt: string): B
     else if (path.includes('shopping') || path.includes('fashion')) key = 'cityVan';
     else if (path.includes('business-workshops') || path.includes('educational')) key = 'workshop';
     else key = 'lake';
-  } else if (path.includes('airport')) key = 'vanAirport';
-  else if (path.includes('castle') || path.includes('van-city')) key = 'lake';
+  } else if (path.includes('akay-office')) key = 'office';
+  else if (path.includes('van-city')) key = 'cityVan';
+  else if (path.includes('airport')) key = 'vanAirport';
+  else if (path.includes('castle')) key = 'lake';
   else if (path.includes('istanbul')) key = 'istanbul';
   else if (path.includes('antalya')) key = 'antalya';
   else if (path.includes('trabzon')) key = 'trabzon';
