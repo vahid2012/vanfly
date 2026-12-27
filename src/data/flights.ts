@@ -35,8 +35,8 @@ export interface FlightRoute {
   metaDescription: string;
   image: string;
   imageAlt: string;
-  contentImage: string;
-  contentImageAlt: string;
+  contentImage?: string;
+  contentImageAlt?: string;
   sections: ContentSection[];
   faqs: FaqItem[];
 }
