@@ -1,4 +1,5 @@
 ---
+import { resolveBrandedPhoto } from '../utils/brandedPhoto';
 import { HOTELS } from '../data/hotels';
 import { waLink } from '../data/site';
 
@@ -7,14 +8,15 @@ export interface Props {
 }
 
 const { hotel } = Astro.props;
+const photo = resolveBrandedPhoto(hotel.image, hotel.imageAlt);
 const message = `سلام، برای رزرو هتل ${hotel.name} در وان درخواست استعلام دارم.`;
 ---
 
 <article class="card card-hover group overflow-hidden">
-  <a href={hotel.href} class="block overflow-hidden">
+  <a href={hotel.href} class="relative block overflow-hidden">
     <img
-      src={hotel.image}
-      alt={hotel.imageAlt}
+      src={photo.src}
+      alt={photo.alt}
       width="600"
       height="400"
       loading="lazy"
@@ -22,6 +24,7 @@ const message = `سلام، برای رزرو هتل ${hotel.name} در وان �
       class="aspect-[3/2] w-full object-cover transition-transform duration-300 group-hover:scale-105"
     />
   </a>
+    <span class="pointer-events-none absolute bottom-2 left-2 rounded-md bg-navy-950/75 px-2 py-1 text-[10px] font-semibold leading-4 text-white shadow" dir="ltr">vanfly.ir · WhatsApp: 09143403431</span>
   <div class="p-5">
     <div class="mb-2 flex items-center justify-between">
       <h3 class="text-base font-bold text-navy-800">
