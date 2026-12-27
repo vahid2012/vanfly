@@ -44,7 +44,8 @@ export const NAV: NavItem[] = [
       { label: 'تورهای تخصصی و آموزشی', href: '/tours/professional-educational-tours/' },
       { label: 'تورلیدر و مترجم', href: '/services/van-tour-guide-translator/' },
       { label: 'تاکسی ارومیه به فرودگاه وان', href: '/services/urmia-to-van-airport-taxi/' },
-      { label: 'خدمات مراسم و قایق اختصاصی', href: '/services/van-wedding-services/' },
+      { label: 'خدمات مراسم و عروسی', href: '/services/van-wedding-services/' },
+      { label: 'اجاره قایق اختصاصی', href: '/services/van-private-boat-charter/' },
     ],
   },
   {
