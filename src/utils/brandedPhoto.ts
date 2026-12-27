@@ -20,7 +20,9 @@ const photos: Record<string, BrandedPhoto> = {
   hotelRoom: { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Wedding_room.jpg/1280px-Wedding_room.jpg', alt: 'تصویر نمونه از اتاق هتل؛ نه تصویر اختصاصی هتل معرفی‌شده', credit: 'Olga1969 · CC BY-SA 4.0', creditUrl: 'https://commons.wikimedia.org/wiki/File:Wedding_room.jpg', note: 'تصویر نمونه است و اتاق خود این هتل نیست.' },
   salon: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Interior_view_of_modern_beauty_salon.jpg/1280px-Interior_view_of_modern_beauty_salon.jpg', alt: 'فضای داخلی یک سالن زیبایی', credit: 'Shixart1985 · CC BY 2.0', creditUrl: 'https://commons.wikimedia.org/wiki/File:Interior_view_of_modern_beauty_salon.jpg' },
   barber: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Village_Barber_Cutting_Station.jpg/1280px-Village_Barber_Cutting_Station.jpg', alt: 'فضای داخلی آرایشگاه مردانه و صندلی اصلاح', credit: 'Chive Cream Cheese · CC BY 4.0', creditUrl: 'https://commons.wikimedia.org/wiki/File:Village_Barber_Cutting_Station.jpg' },
-  wedding: { src: commons('Wedding room.jpg'), alt: 'چیدمان اتاق برای مناسبت و مراسم', credit: 'Olga1969 · CC BY-SA 4.0', creditUrl: 'https://commons.wikimedia.org/wiki/File:Wedding_room.jpg', note: 'تصویر نمونه و الهام‌بخش مراسم است.' },
+  wedding: { src: commons('Vietnamese wedding reception.jpg'), alt: 'نمونه‌ای از مراسم پذیرایی عروسی؛ تصویر مراسم در وان نیست', credit: 'Dragfyre · CC BY-SA 3.0', creditUrl: 'https://commons.wikimedia.org/wiki/File:Vietnamese_wedding_reception.jpg', note: 'تصویر نمونه است و مراسم واقعی در وان را نشان نمی‌دهد.' },
+  cityVan: { src: commons('Van City, Turkey overview 2011.jpg'), alt: 'نمایی عمومی از شهر وان در ترکیه', credit: 'Myararat83 · CC BY-SA 3.0', creditUrl: 'https://commons.wikimedia.org/wiki/File:Van_City,_Turkey_overview_2011.jpg' },
+  workshop: { src: commons('Conference classroom.jpg'), alt: 'فضای یک کلاس و نشست آموزشی', credit: 'ADunwoody07 · CC BY-SA 4.0', creditUrl: 'https://commons.wikimedia.org/wiki/File:Conference_classroom.jpg', note: 'تصویر نمونه از فضای آموزشی است.' },
 };
 
 const hotelKeys: Record<string, string> = {
