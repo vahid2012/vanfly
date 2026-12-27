@@ -1,4 +1,5 @@
 ---
+import { resolveBrandedPhoto } from '../utils/brandedPhoto';
 import { GUIDES } from '../data/guides';
 
 export interface Props {
@@ -6,13 +7,14 @@ export interface Props {
 }
 
 const { guide } = Astro.props;
+const photo = resolveBrandedPhoto(guide.image, guide.imageAlt);
 ---
 
 <article class="card card-hover group overflow-hidden">
-  <a href={guide.href} class="block overflow-hidden">
+  <a href={guide.href} class="relative block overflow-hidden">
     <img
-      src={guide.image}
-      alt={guide.imageAlt}
+      src={photo.src}
+      alt={photo.alt}
       width="600"
       height="400"
       loading="lazy"
@@ -20,6 +22,7 @@ const { guide } = Astro.props;
       class="aspect-[3/2] w-full object-cover transition-transform duration-300 group-hover:scale-105"
     />
   </a>
+    <span class="pointer-events-none absolute bottom-2 left-2 rounded-md bg-navy-950/75 px-2 py-1 text-[10px] font-semibold leading-4 text-white shadow" dir="ltr">vanfly.ir · WhatsApp: 09143403431</span>
   <div class="p-5">
     <h3 class="text-base font-bold text-navy-800">
       <a href={guide.href} class="transition-colors hover:text-sky-600">{guide.name}</a>
