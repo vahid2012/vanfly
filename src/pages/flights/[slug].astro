@@ -30,12 +30,15 @@ const otherRoutes = FLIGHT_ROUTES.filter((r) => r.slug !== route.slug).slice(0, 
   title={route.title}
   description={route.metaDescription}
   image={route.image}
+  imageAlt={route.imageAlt}
 >
   <PageHero
     title={route.title}
     subtitle={`استعلام پرواز از ${from.cityFa} به ${to.cityFa}`}
     image={route.image}
     imageAlt={route.imageAlt}
+    credit={isIstanbulToVan ? "Photo: Armenak Margarian · CC BY-SA 4.0" : "Photo: Fatih Renkligil · CC BY-SA 4.0"}
+    creditUrl={isIstanbulToVan ? "https://commons.wikimedia.org/wiki/File:Lake_Van_and_Akdamar_Island.jpg" : "https://commons.wikimedia.org/wiki/File:Istanbul_International_Airport_IST.jpg"}
   />
   <Breadcrumbs items={[
     { label: 'صفحه اصلی', href: '/' },
