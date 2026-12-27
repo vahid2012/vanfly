@@ -5,6 +5,7 @@ export interface Props {
   title?: string;
   description?: string;
   image?: string;
+  imageAlt?: string;
   noindex?: boolean;
   jsonLd?: object | object[];
 }
@@ -13,6 +14,7 @@ const {
   title,
   description = SITE.description,
   image = '/og-default.svg',
+  imageAlt = `تصویر معرفی ${SITE.name}`,
   noindex = false,
   jsonLd,
 } = Astro.props;
@@ -60,7 +62,7 @@ const safeStructuredData = JSON.stringify(structuredData).replace(/</g, '\\u003c
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:image" content={ogImage} />
-<meta property="og:image:alt" content={`تصویر معرفی ${SITE.name}`} />
+<meta property="og:image:alt" content={imageAlt} />
 
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={fullTitle} />
