@@ -38,7 +38,7 @@ export function resolveBrandedPhoto(originalSrc: string, originalAlt: string): B
     };
   }
   let key = 'lake';
-  else if (path.includes('/flights/')) {
+  if (path.includes('/flights/')) {
     if (path.includes('istanbul')) key = 'istanbul';
     else if (path.includes('ankara')) key = 'ankara';
     else if (path.includes('antalya')) key = 'antalya';
