@@ -10,13 +10,14 @@ export interface Props {
   title?: string;
   description?: string;
   image?: string;
+  imageAlt?: string;
   noindex?: boolean;
   jsonLd?: object | object[];
   hideHeader?: boolean;
   hideFooter?: boolean;
 }
 
-const { title, description, image, noindex, jsonLd, hideHeader, hideFooter } = Astro.props;
+const { title, description, image, imageAlt, noindex, jsonLd, hideHeader, hideFooter } = Astro.props;
 ---
 
 <!doctype html>
@@ -29,6 +30,7 @@ const { title, description, image, noindex, jsonLd, hideHeader, hideFooter } = A
       title={title}
       description={description}
       image={image}
+      imageAlt={imageAlt}
       noindex={noindex}
       jsonLd={jsonLd}
     />

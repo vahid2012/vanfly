@@ -35,6 +35,8 @@ export interface FlightRoute {
   metaDescription: string;
   image: string;
   imageAlt: string;
+  contentImage?: string;
+  contentImageAlt?: string;
   sections: ContentSection[];
   faqs: FaqItem[];
 }
@@ -49,8 +51,10 @@ export const FLIGHT_ROUTES: FlightRoute[] = [
     titleEn: 'Van to Istanbul',
     description: 'رزرو و استعلام بلیط هواپیما وان به فرودگاه استانبول (VAN به IST)، بررسی قیمت روز، تاریخ سفر و شرایط بلیت از طریق واتساپ.',
     metaDescription: 'رزرو بلیط وان به استانبول (VAN به IST): استعلام قیمت روز، تاریخ پرواز، بلیت یک‌طرفه و رفت‌وبرگشت و بررسی پرواز مستقیم یا با توقف از طریق واتساپ.',
-    image: '/images/flights/istanbul.svg',
-    imageAlt: 'چشم‌انداز شهر استانبول و پل بسفر',
+    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Istanbul_International_Airport_IST.jpg/1280px-Istanbul_International_Airport_IST.jpg',
+    imageAlt: 'هواپیمای مسافربری در محوطه فرودگاه بین‌المللی استانبول',
+    contentImage: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Lake_Van_and_Akdamar_Island.jpg/1280px-Lake_Van_and_Akdamar_Island.jpg',
+    contentImageAlt: 'دریاچه وان و جزیره آکدامار در ترکیه',
     sections: [
       {
         heading: 'رزرو بلیط هواپیما وان به استانبول',
@@ -121,8 +125,10 @@ export const FLIGHT_ROUTES: FlightRoute[] = [
     titleEn: 'Istanbul to Van',
     description: 'رزرو و استعلام بلیط هواپیما از استانبول به فرودگاه وان (IST یا SAW به VAN)، بررسی قیمت روز، تاریخ سفر و شرایط بلیت از طریق واتساپ.',
     metaDescription: 'رزرو بلیط استانبول به وان (IST یا SAW به VAN): استعلام قیمت روز، پرواز مستقیم یا با توقف، بلیت یک‌طرفه و رفت‌وبرگشت و انتخاب فرودگاه مبدأ از طریق واتساپ.',
-    image: '/images/flights/istanbul.svg',
-    imageAlt: 'فرودگاه استانبول و هواپیمای مسافربری',
+    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Lake_Van_and_Akdamar_Island.jpg/1280px-Lake_Van_and_Akdamar_Island.jpg',
+    imageAlt: 'دریاچه وان و جزیره آکدامار در ترکیه',
+    contentImage: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Istanbul_International_Airport_IST.jpg/1280px-Istanbul_International_Airport_IST.jpg',
+    contentImageAlt: 'هواپیمای مسافربری در فرودگاه بین‌المللی استانبول',
     sections: [
       {
         heading: 'رزرو بلیط هواپیما استانبول به وان',

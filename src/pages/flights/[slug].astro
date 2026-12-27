@@ -29,13 +29,16 @@ const otherRoutes = FLIGHT_ROUTES.filter((r) => r.slug !== route.slug).slice(0, 
 <Layout
   title={route.title}
   description={route.metaDescription}
-  image="/og-default.svg"
+  image={route.image}
+  imageAlt={route.imageAlt}
 >
   <PageHero
     title={route.title}
     subtitle={`استعلام پرواز از ${from.cityFa} به ${to.cityFa}`}
     image={route.image}
     imageAlt={route.imageAlt}
+    credit={isIstanbulToVan ? "Photo: Armenak Margarian · CC BY-SA 4.0" : "Photo: Fatih Renkligil · CC BY-SA 4.0"}
+    creditUrl={isIstanbulToVan ? "https://commons.wikimedia.org/wiki/File:Lake_Van_and_Akdamar_Island.jpg" : "https://commons.wikimedia.org/wiki/File:Istanbul_International_Airport_IST.jpg"}
   />
   <Breadcrumbs items={[
     { label: 'صفحه اصلی', href: '/' },
@@ -58,6 +61,19 @@ const otherRoutes = FLIGHT_ROUTES.filter((r) => r.slug !== route.slug).slice(0, 
               <span class="text-navy-600">{to.cityFa}</span>
             </div>
           </div>
+
+          {route.contentImage && (
+            <figure class="mt-7 overflow-hidden rounded-2xl border border-navy-100 bg-navy-50">
+              <div class="relative">
+                <img src={route.contentImage} alt={route.contentImageAlt ?? route.title} width="1280" height="853" loading="lazy" decoding="async" class="h-auto max-h-[420px] w-full object-cover" />
+                <span class="pointer-events-none absolute bottom-3 left-3 rounded-md bg-navy-950/70 px-3 py-1.5 text-[11px] font-semibold leading-5 text-white shadow" dir="ltr">vanfly.ir · WhatsApp: 09143403431</span>
+              </div>
+              <figcaption class="px-4 py-2 text-xs leading-6 text-navy-500">
+                {isIstanbulToVan ? "عکس: Fatih Renkligil / Wikimedia Commons، مجوز CC BY-SA 4.0؛ تصویر با واترمارک VanFly نمایش داده شده است." : "عکس: Armenak Margarian / Wikimedia Commons، مجوز CC BY-SA 4.0؛ تصویر با واترمارک VanFly نمایش داده شده است."}
+                {' '}<a class="font-semibold text-sky-700 underline" href={isIstanbulToVan ? "https://commons.wikimedia.org/wiki/File:Istanbul_International_Airport_IST.jpg" : "https://commons.wikimedia.org/wiki/File:Lake_Van_and_Akdamar_Island.jpg"} target="_blank" rel="noopener noreferrer">مشاهده منبع و مجوز عکس</a>
+              </figcaption>
+            </figure>
+          )}
 
           {route.sections.map((section) => (
             <div class="mt-6">

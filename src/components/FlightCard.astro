@@ -13,7 +13,7 @@ const message = `سلام، برای رزرو پرواز ${from.cityFa} به ${t
 ---
 
 <article class="card card-hover group overflow-hidden">
-  <a href={route.href} class="block overflow-hidden">
+  <a href={route.href} class="relative block overflow-hidden">
     <img
       src={route.image}
       alt={route.imageAlt}
@@ -23,6 +23,7 @@ const message = `سلام، برای رزرو پرواز ${from.cityFa} به ${t
       decoding="async"
       class="aspect-[3/2] w-full object-cover transition-transform duration-300 group-hover:scale-105"
     />
+    <span class="pointer-events-none absolute bottom-2 left-2 rounded-md bg-navy-950/70 px-2 py-1 text-[10px] font-semibold leading-4 text-white shadow" dir="ltr">vanfly.ir · 09143403431</span>
   </a>
   <div class="p-5">
     <div class="mb-2 flex items-center gap-2 text-xs font-semibold text-navy-500">
