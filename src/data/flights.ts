@@ -47,7 +47,7 @@ export const FLIGHT_ROUTES: FlightRoute[] = [
     to: 'IST',
     title: 'رزرو بلیط هواپیما وان به استانبول',
     titleEn: 'Van to Istanbul',
-    description: 'اطلاعات و استعلام پرواز از فرودگاه وان به فرودگاه استانبول.',
+    description: 'رزرو و استعلام بلیط هواپیما وان به فرودگاه استانبول (VAN به IST)، بررسی قیمت روز، تاریخ سفر و شرایط بلیت از طریق واتساپ.',
     metaDescription: 'رزرو بلیط وان به استانبول (VAN به IST): استعلام قیمت روز، تاریخ پرواز، بلیت یک‌طرفه و رفت‌وبرگشت و بررسی مقصد IST یا SAW از طریق واتساپ.',
     image: '/images/flights/istanbul.svg',
     imageAlt: 'چشم‌انداز شهر استانبول و پل بسفر',
